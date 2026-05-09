@@ -570,7 +570,11 @@ console.log('Total:', formatCurrency(total));
         return testFiles[fullPath as keyof typeof testFiles] || null
       }
 
-      const result = await getFileTokenScores(projectRoot, filePaths, fileProvider)
+      const result = await getFileTokenScores(
+        projectRoot,
+        filePaths,
+        fileProvider,
+      )
 
       // This test actually runs with the real implementation but uses mocked file content
       // The real implementation should gracefully handle when no language config is found

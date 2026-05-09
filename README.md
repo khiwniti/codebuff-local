@@ -8,7 +8,6 @@ Codebuff is an **open-source AI coding assistant** that edits your codebase thro
 
 Codebuff beats Claude Code at 61% vs 53% on [our evals](evals/README.md) across 175+ coding tasks over multiple open-source repos that simulate real-world tasks.
 
-
 ## How it works
 
 When you ask Codebuff to "add authentication to my API," it might invoke:
@@ -52,23 +51,28 @@ Codebuff will find the right files, makes changes across your codebase, and runs
 Control how Codebuff runs with these flags:
 
 **Quality & Performance**:
+
 - `--lite` - Use budget models and fetch fewer files (faster, lower cost)
 - `--max` - Use higher quality models and fetch more files (thorough, slower)
 
 **Modes**:
+
 - `--ask` - Ask mode, won't change code (safe for exploration)
 - `--print, -p` - Print-only mode, run once and exit (for scripts/CI)
 
 **Agent Control**:
+
 - `--agent <id>` - Run specific agent (skips loading local `.agents` overrides)
 - `--spawn <id>` - Spawn agent directly (e.g., `--spawn reviewer`)
 - `--params <json>` - Pass JSON parameters to agent
 
 **Debugging**:
+
 - `--trace` - Log all subagent activity to `.agents/traces/*.log`
 - `--cwd <dir>` - Run in specific directory instead of current
 
 **Project Setup**:
+
 - `--init` - Initialize Codebuff for your project
 - `--create <template>` - Create new project from template
 
@@ -89,6 +93,7 @@ Then inside the CLI:
 ```
 
 This creates:
+
 ```
 knowledge.md               # Project context for Codebuff
 .agents/
@@ -213,7 +218,7 @@ wsl --install
 sudo apt-get install tmux
 ```
 
-See [cli/src/__tests__/README.md](cli/src/__tests__/README.md) for comprehensive testing documentation.
+See [cli/src/**tests**/README.md](cli/src/__tests__/README.md) for comprehensive testing documentation.
 
 Some ways you can help:
 
@@ -245,4 +250,5 @@ Some ways you can help:
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=CodebuffAI/codebuff&type=Date)](https://www.star-history.com/#CodebuffAI/codebuff&Date)
+
 # codebuff-local

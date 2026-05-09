@@ -6,7 +6,6 @@ import {
 } from '@codebuff/common/project-file-tree'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 
-
 import { getProjectRoot } from '../project-files'
 import { range } from '../utils/arrays'
 import { logger } from '../utils/logger'
@@ -72,13 +71,16 @@ interface MentionParseResult {
 
 // Helper to check if a position is inside string delimiters (double quotes or backticks only)
 // Single quotes are excluded because they're commonly used as apostrophes (don't, it's, etc.)
-export const isInsideStringDelimiters = (text: string, position: number): boolean => {
+export const isInsideStringDelimiters = (
+  text: string,
+  position: number,
+): boolean => {
   let inDoubleQuote = false
   let inBacktick = false
 
   for (let i = 0; i < position; i++) {
     const char = text[i]
-    
+
     // Check if this character is escaped by counting preceding backslashes
     let numBackslashes = 0
     let j = i - 1
@@ -86,7 +88,7 @@ export const isInsideStringDelimiters = (text: string, position: number): boolea
       numBackslashes++
       j--
     }
-    
+
     // If there's an odd number of backslashes, the character is escaped
     const isEscaped = numBackslashes % 2 === 1
 
@@ -114,7 +116,7 @@ export const parseAtInLine = (line: string): MentionParseResult => {
   }
 
   const beforeChar = atIndex > 0 ? line[atIndex - 1] : ''
-  
+
   // Don't trigger on escaped @: \@
   if (beforeChar === '\\') {
     return { active: false, query: '', atIndex: -1 }
@@ -133,7 +135,8 @@ export const parseAtInLine = (line: string): MentionParseResult => {
 
   const afterAt = line.slice(atIndex + 1)
   const firstSpaceIndex = afterAt.search(/\s/)
-  const query = firstSpaceIndex === -1 ? afterAt : afterAt.slice(0, firstSpaceIndex)
+  const query =
+    firstSpaceIndex === -1 ? afterAt : afterAt.slice(0, firstSpaceIndex)
 
   if (firstSpaceIndex !== -1) {
     return { active: false, query: '', atIndex: -1 }
@@ -284,10 +287,7 @@ const createHighlightIndices = (start: number, end: number): number[] => [
   ...range(start, end),
 ]
 
-const createPushUnique = <T, K>(
-  getKey: (item: T) => K,
-  seen: Set<K>,
-) => {
+const createPushUnique = <T, K>(getKey: (item: T) => K, seen: Set<K>) => {
   return (target: T[], item: T) => {
     const key = getKey(item)
     if (!seen.has(key)) {
@@ -354,7 +354,7 @@ const filterFileMatches = (
 
     for (const segment of querySegments) {
       if (!segment) continue
-      
+
       const segmentIndex = pathLower.indexOf(segment, searchStart)
       if (segmentIndex === -1) {
         return null
@@ -391,7 +391,7 @@ const filterFileMatches = (
     })
   } else {
     // Original logic for non-slash queries
-    
+
     // Prefix of file name
     for (const filePath of filePaths) {
       const fileName = getFileName(filePath)
@@ -712,18 +712,22 @@ export const useSuggestionEngine = ({
     return fileMatches.map((file) => {
       const fileName = getFileName(file.filePath)
       const isRootLevel = !file.filePath.includes('/')
-      
+
       return {
         id: file.filePath,
         label: fileName,
         labelHighlightIndices: file.pathHighlightIndices
-          ? file.pathHighlightIndices.map((idx) => {
-              const fileNameStart = file.filePath.lastIndexOf(fileName)
-              return idx >= fileNameStart ? idx - fileNameStart : -1
-            }).filter((idx) => idx >= 0)
+          ? file.pathHighlightIndices
+              .map((idx) => {
+                const fileNameStart = file.filePath.lastIndexOf(fileName)
+                return idx >= fileNameStart ? idx - fileNameStart : -1
+              })
+              .filter((idx) => idx >= 0)
           : null,
         description: isRootLevel ? '.' : file.filePath,
-        descriptionHighlightIndices: isRootLevel ? null : file.pathHighlightIndices,
+        descriptionHighlightIndices: isRootLevel
+          ? null
+          : file.pathHighlightIndices,
       }
     })
   }, [fileMatches])

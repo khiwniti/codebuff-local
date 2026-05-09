@@ -4,7 +4,10 @@ import { TextAttachmentCard } from './text-attachment-card'
 import { useTheme } from '../hooks/use-theme'
 import { useChatStore } from '../state/chat-store'
 
-import type { PendingImageAttachment, PendingTextAttachment } from '../state/chat-store'
+import type {
+  PendingImageAttachment,
+  PendingTextAttachment,
+} from '../state/chat-store'
 
 /**
  * Combined banner for both image and text attachments.
@@ -38,7 +41,8 @@ export const PendingAttachmentsBanner = () => {
 
   const hasValidImages = validImages.length > 0
   const hasTextAttachments = pendingTextAttachments.length > 0
-  const hasErrorsOnly = errorImages.length > 0 && !hasValidImages && !hasTextAttachments
+  const hasErrorsOnly =
+    errorImages.length > 0 && !hasValidImages && !hasTextAttachments
 
   // Nothing to show
   if (!hasValidImages && !hasTextAttachments && errorImages.length === 0) {

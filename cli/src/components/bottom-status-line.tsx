@@ -72,7 +72,9 @@ export const BottomStatusLine: React.FC<BottomStatusLineProps> = ({
         <text style={{ fg: dotColor }}>●</text>
         <text style={{ fg: theme.muted }}> Claude subscription</text>
         {isExhausted && resetTime ? (
-          <text style={{ fg: theme.muted }}>{` · resets in ${formatResetTime(resetTime)}`}</text>
+          <text
+            style={{ fg: theme.muted }}
+          >{` · resets in ${formatResetTime(resetTime)}`}</text>
         ) : displayRemaining !== null ? (
           <text
             style={{

@@ -52,9 +52,7 @@ export function selectHighestPriorityKnowledgeFile(
 ): string | undefined {
   // Loop through priorities and find the first match directly
   for (const priorityName of KNOWLEDGE_FILE_NAMES_LOWERCASE) {
-    const match = candidates.find((f) =>
-      f.toLowerCase().endsWith(priorityName),
-    )
+    const match = candidates.find((f) => f.toLowerCase().endsWith(priorityName))
     if (match) return match
   }
   return undefined

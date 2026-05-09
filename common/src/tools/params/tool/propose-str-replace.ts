@@ -52,7 +52,9 @@ const inputSchema = z
       .min(1, 'Replacements cannot be empty')
       .describe('Array of replacements to make.'),
   })
-  .describe(`Propose string replacements in a file without actually applying them.`)
+  .describe(
+    `Propose string replacements in a file without actually applying them.`,
+  )
 const description = `
 Propose edits to a file without actually applying them. Use this tool when you want to draft changes that will be reviewed before being applied.
 

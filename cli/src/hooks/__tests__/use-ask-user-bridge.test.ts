@@ -11,7 +11,7 @@ describe('useAskUserBridge', () => {
       selectedOption?: string
       selectedOptions?: string[]
       otherText?: string
-    }>
+    }>,
   ) => {
     AskUserBridge.submit({ answers })
   }

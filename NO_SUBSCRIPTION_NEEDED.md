@@ -7,6 +7,7 @@ The Codebuff CLI does **NOT** require a subscription to work. The subscription/c
 ## 📦 What You Get for Free
 
 ### Local CLI (100% Free)
+
 - ✅ Full CLI functionality
 - ✅ All AI-powered coding features
 - ✅ All agents and tools
@@ -16,6 +17,7 @@ The Codebuff CLI does **NOT** require a subscription to work. The subscription/c
 - ✅ **No credits required**
 
 ### What Requires Subscription
+
 - ❌ Only the hosted web version at codebuff.com
 - ❌ Cloud-hosted agents
 - ❌ Team features on the hosted platform
@@ -69,6 +71,7 @@ bun run dev
 ## 💡 Understanding the Architecture
 
 ### CLI Mode (Free, Local)
+
 ```
 Your Machine
 ├── Codebuff CLI (free)
@@ -81,6 +84,7 @@ Your Machine
 - **You only pay**: For AI API calls to your provider (OpenAI, Anthropic, etc.)
 
 ### Web Mode (Hosted, Requires Subscription)
+
 ```
 codebuff.com
 ├── Hosted Web UI (subscription required)
@@ -95,18 +99,21 @@ codebuff.com
 ## 🔑 API Keys (What You Actually Pay For)
 
 ### OpenAI
+
 - **Cost**: Pay-per-use directly to OpenAI
 - **Pricing**: https://openai.com/pricing
 - **Example**: ~$0.01-0.03 per 1K tokens (GPT-4)
 - **Your control**: Set spending limits in OpenAI dashboard
 
 ### Anthropic (Claude)
+
 - **Cost**: Pay-per-use directly to Anthropic
 - **Pricing**: https://www.anthropic.com/pricing
 - **Example**: ~$0.015 per 1K tokens (Claude 3)
 - **Your control**: Manage in Anthropic console
 
 ### OpenRouter
+
 - **Cost**: Pay-per-use to OpenRouter
 - **Benefit**: Access multiple providers with one API
 - **Pricing**: https://openrouter.ai/docs#models
@@ -130,6 +137,7 @@ bun run dev
 ## 💰 Cost Comparison
 
 ### Local Setup (This Project)
+
 - **Initial**: $0
 - **Monthly subscription**: $0
 - **Ongoing**: Only AI API usage
@@ -139,6 +147,7 @@ bun run dev
 - **Total control**: You manage AI spending
 
 ### Hosted Codebuff.com
+
 - **Subscription**: $20-50+/month (hypothetical, check actual pricing)
 - **Includes**: Infrastructure + AI API costs
 - **Convenience**: No setup needed
@@ -152,24 +161,28 @@ Run the test script:
 ```
 
 This will verify:
+
 - ✅ Bun is installed
-- ✅ Dependencies are ready  
+- ✅ Dependencies are ready
 - ✅ Environment is configured
 - ✅ CLI can start
 
 ## 📝 Important Notes
 
 ### About Credits
+
 - **Credits are ONLY for codebuff.com hosted version**
 - **Local CLI does NOT use credits**
 - **You can ignore all credit-related documentation** for local use
 
 ### About Subscriptions
+
 - **No subscription needed** for local CLI
 - **Open source and free** to self-host
 - **Subscription only** if you want hosted convenience
 
 ### About Database
+
 - **Required for CLI** (stores state, agents, etc.)
 - **Free options**:
   - Local PostgreSQL with Docker
@@ -200,16 +213,19 @@ bun run dev
 ## 🔧 Troubleshooting
 
 ### "Credits required" error
+
 - **This shouldn't happen in local mode**
 - Make sure you're running the CLI locally, not connecting to codebuff.com
 - Check your DATABASE_URL points to your local/Railway database
 
 ### "Authentication required"
+
 - **Local CLI may not need auth** for basic features
 - If needed, set up GitHub OAuth (see GITHUB_OAUTH_SETUP.md)
 - Or skip auth for local development
 
 ### "Database connection error"
+
 - Make sure PostgreSQL is running
 - Check DATABASE_URL in .env.local
 - Run `bun run start-db` if using Docker
@@ -224,11 +240,13 @@ bun run dev
 ## 🎓 Understanding the Business Model
 
 ### Open Source (Free)
+
 - **Code**: Apache 2.0 license
 - **Self-hosting**: Completely free
 - **CLI**: Free to use
 
 ### Hosted Service (Paid)
+
 - **Convenience**: No setup needed
 - **Team features**: Collaboration tools
 - **Managed infrastructure**: They handle everything
@@ -240,6 +258,7 @@ bun run dev
 **Codebuff CLI = FREE**
 
 You only need:
+
 1. This code base ✅ (you have it)
 2. Bun ✅ (installed)
 3. PostgreSQL (local or free tier)
@@ -250,6 +269,7 @@ You only need:
 ---
 
 **Questions?**
+
 - Check the original README.md
 - See CONTRIBUTING.md for development
 - Visit https://codebuff.com/discord for community support

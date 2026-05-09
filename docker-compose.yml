@@ -1,0 +1,118 @@
+name: codebuff
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_CB_ENVIRONMENT: ${NEXT_PUBLIC_CB_ENVIRONMENT:-dev}
+        NEXT_PUBLIC_CODEBUFF_APP_URL: ${NEXT_PUBLIC_CODEBUFF_APP_URL:-http://localhost:3000}
+        NEXT_PUBLIC_SUPPORT_EMAIL: ${NEXT_PUBLIC_SUPPORT_EMAIL:-support@example.com}
+        NEXT_PUBLIC_POSTHOG_API_KEY: ${NEXT_PUBLIC_POSTHOG_API_KEY:-phc_placeholder}
+        NEXT_PUBLIC_POSTHOG_HOST_URL: ${NEXT_PUBLIC_POSTHOG_HOST_URL:-https://us.i.posthog.com}
+        NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY:-pk_test_placeholder}
+        NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL: ${NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL:-https://billing.stripe.com/p/login/test_placeholder}
+        NEXT_PUBLIC_WEB_PORT: ${NEXT_PUBLIC_WEB_PORT:-3000}
+    container_name: codebuff-web
+    ports:
+      - '3000:3000'
+    environment:
+      - DATABASE_URL=postgres://manicode_user_local:secretpassword_local@db:5432/manicode_db_local
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-changeme-generate-a-secret}
+      - NEXT_PUBLIC_CODEBUFF_APP_URL=${NEXT_PUBLIC_CODEBUFF_APP_URL:-http://localhost:3000}
+      - NEXT_PUBLIC_CB_ENVIRONMENT=${NEXT_PUBLIC_CB_ENVIRONMENT:-local}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPEN_ROUTER_API_KEY=${OPEN_ROUTER_API_KEY:-}
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      - CODEBUFF_GITHUB_ID=${CODEBUFF_GITHUB_ID:-}
+      - CODEBUFF_GITHUB_SECRET=${CODEBUFF_GITHUB_SECRET:-}
+      # LiteLLM gateway (when using --profile litellm)
+      - OPENAI_API_BASE=${OPENAI_API_BASE:-http://litellm:8000}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "require('http').get('http://localhost:3000/api/healthz', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+        ]
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3
+
+  # PostgreSQL Database
+  db:
+    image: postgres:16
+    container_name: codebuff-db
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: manicode_user_local
+      POSTGRES_PASSWORD: secretpassword_local
+      POSTGRES_DB: manicode_db_local
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U manicode_user_local -d manicode_db_local']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  # LiteLLM Proxy (optional AI gateway for NVIDIA NIM and other providers)
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: codebuff-litellm
+    profiles:
+      - litellm
+    ports:
+      - '8000:8000'
+    environment:
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      - GITHUB_COPILOT_TOKEN=${GITHUB_COPILOT_TOKEN:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-sk-litellm-change-this-key}
+      - LITELLM_LOG=DEBUG
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml:ro
+    command:
+      ['--config', '/app/config.yaml', '--port', '8000', '--host', '0.0.0.0']
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8000/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Redis (optional, for LiteLLM caching)
+  redis:
+    image: redis:7-alpine
+    container_name: codebuff-redis
+    profiles:
+      - litellm
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:
+    driver: local
+  redis_data:
+    driver: local

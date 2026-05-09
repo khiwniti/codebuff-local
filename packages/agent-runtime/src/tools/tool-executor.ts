@@ -417,14 +417,19 @@ export async function executeCustomToolCall(
       }
 
       const toolName = toolCall.toolName.includes(MCP_TOOL_SEPARATOR)
-        ? toolCall.toolName.split(MCP_TOOL_SEPARATOR).slice(1).join(MCP_TOOL_SEPARATOR)
+        ? toolCall.toolName
+            .split(MCP_TOOL_SEPARATOR)
+            .slice(1)
+            .join(MCP_TOOL_SEPARATOR)
         : toolCall.toolName
       const clientToolResult = await requestToolCall({
         userInputId,
         toolName,
         input: toolCall.input,
         mcpConfig: toolCall.toolName.includes(MCP_TOOL_SEPARATOR)
-          ? agentTemplate.mcpServers[toolCall.toolName.split(MCP_TOOL_SEPARATOR)[0]]
+          ? agentTemplate.mcpServers[
+              toolCall.toolName.split(MCP_TOOL_SEPARATOR)[0]
+            ]
           : undefined,
       })
       return clientToolResult.output satisfies ToolResultOutput[]

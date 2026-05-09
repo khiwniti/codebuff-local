@@ -160,7 +160,6 @@ describe('mainPrompt', () => {
         ],
       }),
     )
-
   })
 
   afterEach(() => {

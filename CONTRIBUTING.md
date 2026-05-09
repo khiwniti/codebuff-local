@@ -25,7 +25,7 @@ Before you begin, you'll need to install a few tools:
    ```bash
    # Copy the example file
    cp .env.example .env.local
-   
+
    # Edit .env.local and update DATABASE_URL to match Docker:
    # DATABASE_URL=postgresql://manicode_user_local:secretpassword_local@localhost:5432/manicode_db_local
    ```
@@ -39,7 +39,6 @@ Before you begin, you'll need to install a few tools:
    ```
 
 4. **Setup a Github OAuth app**
-
    1. Follow these instructions to set up a [Github OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app)
    2. Add your Github client ID and secret to `.env.local`:
 
@@ -74,7 +73,6 @@ Before you begin, you'll need to install a few tools:
    **Note**: CLI requires the web server running for authentication.
 
 6. **Giving yourself credits**:
-
    1. Log into Codebuff at [http://localhost:3000/login](http://localhost:3000/login)
 
    2. Then give yourself lots of credits. Be generous, you're the boss now!
@@ -108,7 +106,6 @@ In order to run the CLI from other directories, you need to first publish the ag
   ```
 
 - Repeat this until there are no more errors.
-
   - As of the time of writing, the command required is:
 
   ```bash

@@ -9,7 +9,12 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 
-const CONTENT_DIR = path.join(process.cwd(), 'src/content')
+const CONTENT_DIR = path.join(
+  process.cwd(),
+  fs.existsSync(path.join(process.cwd(), 'src/content'))
+    ? 'src/content'
+    : 'web/src/content',
+)
 const VALID_SECTIONS = [
   'help',
   'tips',

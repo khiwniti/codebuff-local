@@ -11,7 +11,11 @@ import { authQueryKeys } from './use-auth-query'
 import { useConnectionStatus } from './use-connection-status'
 import { useElapsedTime } from './use-elapsed-time'
 import { useExitHandler } from './use-exit-handler'
-import { useMessageQueue, type QueuedMessage, type StreamStatus } from './use-message-queue'
+import {
+  useMessageQueue,
+  type QueuedMessage,
+  type StreamStatus,
+} from './use-message-queue'
 import { useQueueControls } from './use-queue-controls'
 import { useQueueUi } from './use-queue-ui'
 import { useTimeout } from './use-timeout'
@@ -26,7 +30,11 @@ import type { PendingAttachment } from '../state/chat-store'
 export interface UseChatStreamingOptions {
   agentMode: AgentMode
   inputValue: string
-  setInputValue: (value: { text: string; cursorPosition: number; lastEditDueToNav: boolean }) => void
+  setInputValue: (value: {
+    text: string
+    cursorPosition: number
+    lastEditDueToNav: boolean
+  }) => void
   terminalWidth: number
   separatorWidth: number
   isChainInProgressRef: MutableRefObject<boolean>

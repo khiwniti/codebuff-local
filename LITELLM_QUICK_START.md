@@ -61,12 +61,14 @@ bun run dev
 ## 🔑 Get Copilot Token
 
 ### Option 1: GitHub CLI
+
 ```bash
 gh auth login
 gh copilot token
 ```
 
 ### Option 2: VS Code
+
 1. Open VS Code → Help → Toggle Developer Tools
 2. Console tab
 3. Run: `JSON.parse(localStorage.getItem('github.copilot.token')).token`
@@ -74,11 +76,13 @@ gh copilot token
 ## 🛠️ Manual Setup
 
 ### Install LiteLLM
+
 ```bash
 pip install litellm
 ```
 
 ### Create Config
+
 ```yaml
 # litellm_config.yaml
 model_list:
@@ -90,11 +94,13 @@ model_list:
 ```
 
 ### Start LiteLLM
+
 ```bash
 litellm --config litellm_config.yaml --port 8000
 ```
 
 ### Configure Codebuff
+
 ```bash
 # .env.local
 OPENAI_API_BASE=http://localhost:8000
@@ -103,11 +109,11 @@ OPENAI_API_KEY=sk-any-key
 
 ## 🎯 Available Models
 
-| Model Name | Description | Cost |
-|------------|-------------|------|
-| `copilot-gpt-4` | GPT-4 via Copilot | Included |
-| `copilot-gpt-3.5-turbo` | GPT-3.5 via Copilot | Included |
-| `copilot-claude` | Claude 3.5 via Copilot | Included |
+| Model Name              | Description            | Cost     |
+| ----------------------- | ---------------------- | -------- |
+| `copilot-gpt-4`         | GPT-4 via Copilot      | Included |
+| `copilot-gpt-3.5-turbo` | GPT-3.5 via Copilot    | Included |
+| `copilot-claude`        | Claude 3.5 via Copilot | Included |
 
 ## 🔧 Useful Commands
 
@@ -139,9 +145,11 @@ docker-compose -f docker-compose.litellm.yml down      # Stop
 ## 💰 Cost Savings
 
 ### Without LiteLLM/Copilot
+
 - OpenAI GPT-4: ~$0.03/1K tokens = $30-100/month
 
 ### With GitHub Copilot
+
 - GitHub Copilot: $10-20/month (flat fee)
 - **Unlimited usage** of GPT-4, GPT-3.5, Claude
 - **Save $10-80/month!**
@@ -149,6 +157,7 @@ docker-compose -f docker-compose.litellm.yml down      # Stop
 ## 🐛 Troubleshooting
 
 ### LiteLLM won't start
+
 ```bash
 # Check if port 8000 is busy
 lsof -i :8000
@@ -161,6 +170,7 @@ litellm --config litellm_config.yaml --port 8001
 ```
 
 ### Invalid token
+
 ```bash
 # Token expires every few hours - get new one
 gh copilot token
@@ -169,6 +179,7 @@ gh copilot token
 ```
 
 ### Codebuff can't connect
+
 ```bash
 # Test LiteLLM is running
 curl http://localhost:8000/health
@@ -200,6 +211,7 @@ grep OPENAI_API_BASE .env.local
 3. **Use Codebuff**: `bun run dev`
 
 **Benefits:**
+
 - ✅ Free GPT-4 (included in Copilot)
 - ✅ Simple setup
 - ✅ OpenAI-compatible API

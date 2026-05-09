@@ -94,7 +94,9 @@ describe('tool validation error handling', () => {
         typeof chunk !== 'string' && chunk.type === 'error',
     )
     expect(errorEvents.length).toBe(1)
-    expect(errorEvents[0].message).toContain('Invalid parameters for spawn_agents')
+    expect(errorEvents[0].message).toContain(
+      'Invalid parameters for spawn_agents',
+    )
 
     // Verify NO tool_call event was emitted (since validation failed before that point)
     const toolCallEvents = responseChunks.filter(
@@ -117,8 +119,7 @@ describe('tool validation error handling', () => {
     )
     const assistantToolCalls = agentState.messageHistory.filter(
       (m) =>
-        m.role === 'assistant' &&
-        m.content.some((c) => c.type === 'tool-call'),
+        m.role === 'assistant' && m.content.some((c) => c.type === 'tool-call'),
     )
 
     // There should be no tool messages at all (the key fix!)

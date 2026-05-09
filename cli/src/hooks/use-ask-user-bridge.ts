@@ -13,7 +13,9 @@ export function useAskUserBridge() {
           toolCallId: request.toolCallId,
           questions: request.questions,
           // Initialize based on question type: multi-select → [], single-select → -1
-          selectedAnswers: request.questions.map((q) => (q.multiSelect ? [] : -1)),
+          selectedAnswers: request.questions.map((q) =>
+            q.multiSelect ? [] : -1,
+          ),
           otherTexts: new Array(request.questions.length).fill(''),
         })
       } else {
@@ -29,7 +31,7 @@ export function useAskUserBridge() {
       selectedOption?: string
       selectedOptions?: string[]
       otherText?: string
-    }>
+    }>,
   ) => {
     // Don't clear input value - preserve user's input from before the questionnaire
     AskUserBridge.submit({ answers })

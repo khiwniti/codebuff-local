@@ -58,6 +58,7 @@ This will automatically create a PostgreSQL database and set the `DATABASE_URL` 
 ## Step 5: Configure Environment Variables
 
 You need to set up environment variables in Railway. You can do this via:
+
 - Railway Dashboard (recommended for initial setup)
 - Railway CLI
 
@@ -241,16 +242,18 @@ After deployment, you need to set up credits:
    railway connect postgres
    ```
 4. Run SQL to give yourself credits:
+
    ```sql
    -- Find your user ID
    SELECT * FROM users WHERE email = 'your@email.com';
-   
+
    -- Insert credits (replace USER_ID with your actual user ID)
    INSERT INTO credit_ledger (user_id, principal, balance, created_at)
    VALUES ('USER_ID', 1000000, 1000000, NOW());
    ```
 
 Or use Drizzle Studio:
+
 ```bash
 # Run locally pointing to Railway database
 railway run bun run db:studio
@@ -390,6 +393,7 @@ After successful deployment:
 ---
 
 **Need Help?**
+
 - Railway Discord: https://discord.gg/railway
 - Codebuff Discord: https://codebuff.com/discord
 - GitHub Issues: https://github.com/CodebuffAI/codebuff/issues

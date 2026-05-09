@@ -16,7 +16,11 @@ import {
 } from 'ai'
 
 import { AnalyticsEvent } from '@codebuff/common/constants/analytics-events'
-import { getModelForRequest, markClaudeOAuthRateLimited, fetchClaudeOAuthResetTime } from './model-provider'
+import {
+  getModelForRequest,
+  markClaudeOAuthRateLimited,
+  fetchClaudeOAuthResetTime,
+} from './model-provider'
 import { getValidClaudeOAuthCredentials } from '../credentials'
 import { getErrorStatusCode } from '../error-utils'
 
@@ -184,7 +188,13 @@ export async function* promptAiSdkStream(
     onClaudeOAuthStatusChange?: (isActive: boolean) => void
   },
 ): ReturnType<PromptAiSdkStreamFn> {
-  const { logger, trackEvent, userId, userInputId, model: requestedModel } = params
+  const {
+    logger,
+    trackEvent,
+    userId,
+    userInputId,
+    model: requestedModel,
+  } = params
   const agentChunkMetadata =
     params.agentId != null ? { agentId: params.agentId } : undefined
 
@@ -204,7 +214,8 @@ export async function* promptAiSdkStream(
     model: params.model,
     skipClaudeOAuth: params.skipClaudeOAuth,
   }
-  const { model: aiSDKModel, isClaudeOAuth } = await getModelForRequest(modelParams)
+  const { model: aiSDKModel, isClaudeOAuth } =
+    await getModelForRequest(modelParams)
 
   // Track and notify about Claude OAuth usage
   if (isClaudeOAuth) {
@@ -427,7 +438,7 @@ export async function* promptAiSdkStream(
         })
         // Try to get the actual reset time from the quota API, fall back to default cooldown
         const credentials = await getValidClaudeOAuthCredentials()
-        const resetTime = credentials?.accessToken 
+        const resetTime = credentials?.accessToken
           ? await fetchClaudeOAuthResetTime(credentials.accessToken)
           : null
         // Mark as rate-limited so subsequent requests skip Claude OAuth

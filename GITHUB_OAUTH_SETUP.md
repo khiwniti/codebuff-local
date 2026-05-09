@@ -5,6 +5,7 @@ This guide will walk you through setting up GitHub OAuth authentication for your
 ## Why GitHub OAuth?
 
 Codebuff uses GitHub OAuth to:
+
 - Authenticate users securely
 - Access user repositories (with permission)
 - Enable GitHub integrations
@@ -47,6 +48,7 @@ Authorization callback URL: https://your-app-name.railway.app/api/auth/callback/
 ```
 
 **Important Notes:**
+
 - Replace `your-app-name.railway.app` with your actual Railway domain
 - If using a custom domain, use that instead
 - The callback URL must be exact - including `/api/auth/callback/github`
@@ -92,6 +94,7 @@ railway variables set CODEBUFF_GITHUB_SECRET=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r
 ```
 
 Or via Railway Dashboard:
+
 1. Go to your Railway project
 2. Click on your service
 3. Go to **Variables** tab
@@ -125,6 +128,7 @@ If you used a temporary URL and later get your actual Railway domain:
 **Problem**: The callback URL doesn't match what's registered in GitHub.
 
 **Solutions**:
+
 - Verify the callback URL in GitHub exactly matches: `https://your-domain/api/auth/callback/github`
 - Check for trailing slashes (they matter!)
 - Make sure you're using the correct protocol (http vs https)
@@ -135,6 +139,7 @@ If you used a temporary URL and later get your actual Railway domain:
 **Problem**: Invalid Client ID or Secret.
 
 **Solutions**:
+
 - Double-check your `CODEBUFF_GITHUB_ID` value
 - Regenerate your Client Secret in GitHub and update the environment variable
 - Make sure there are no extra spaces or quotes in your environment variables
@@ -143,6 +148,7 @@ If you used a temporary URL and later get your actual Railway domain:
 ### OAuth Works Locally But Not in Production
 
 **Solutions**:
+
 - Make sure you created a separate OAuth app for production
 - Verify the production callback URL is correct
 - Check that environment variables are set in Railway
@@ -151,6 +157,7 @@ If you used a temporary URL and later get your actual Railway domain:
 ### Users Can't Authorize / Permission Errors
 
 **Solutions**:
+
 - Check that your GitHub OAuth app is not suspended
 - Verify the app has the correct scopes (default scopes are usually sufficient)
 - Make sure users aren't hitting GitHub's OAuth rate limits
@@ -158,11 +165,13 @@ If you used a temporary URL and later get your actual Railway domain:
 ## OAuth App Scopes
 
 Codebuff uses these OAuth scopes:
+
 - `user:email` - Access user email address
 - `read:user` - Read user profile information
 - Default scopes are usually sufficient for basic authentication
 
 If you need additional permissions (e.g., repository access), you can configure them in:
+
 - `web/src/app/api/auth/[...nextauth]/route.ts` (or similar NextAuth configuration)
 
 ## Security Best Practices
@@ -180,6 +189,7 @@ If you need additional permissions (e.g., repository access), you can configure 
 For a professional setup, create three separate OAuth apps:
 
 ### Development
+
 ```
 Name: Codebuff Dev
 Homepage: http://localhost:3000
@@ -187,6 +197,7 @@ Callback: http://localhost:3000/api/auth/callback/github
 ```
 
 ### Staging (Optional)
+
 ```
 Name: Codebuff Staging
 Homepage: https://codebuff-staging.railway.app
@@ -194,6 +205,7 @@ Callback: https://codebuff-staging.railway.app/api/auth/callback/github
 ```
 
 ### Production
+
 ```
 Name: Codebuff Production
 Homepage: https://codebuff.com (or your domain)
@@ -201,6 +213,7 @@ Callback: https://codebuff.com/api/auth/callback/github
 ```
 
 This separation provides:
+
 - Better security
 - Clearer usage analytics
 - Easier debugging
@@ -209,22 +222,26 @@ This separation provides:
 ## Managing Your OAuth App
 
 ### View App Settings
+
 1. Go to https://github.com/settings/developers
 2. Click on your OAuth app
 
 ### Regenerate Client Secret
+
 1. Go to your OAuth app settings
 2. Click "Generate a new client secret"
 3. Update environment variables everywhere the old secret was used
 4. The old secret will stop working after regeneration
 
 ### Delete OAuth App
+
 1. Go to your OAuth app settings
 2. Scroll to bottom
 3. Click "Delete application"
 4. **Warning**: This will break authentication for all users!
 
 ### View OAuth App Usage
+
 - GitHub shows you statistics about your OAuth app
 - Number of users who have authorized
 - Token usage and activity
@@ -247,6 +264,7 @@ If you want the OAuth app under an organization account:
 ## Quick Reference
 
 ### Required Environment Variables
+
 ```bash
 CODEBUFF_GITHUB_ID=<your_client_id>
 CODEBUFF_GITHUB_SECRET=<your_client_secret>
@@ -255,17 +273,20 @@ NEXT_PUBLIC_CODEBUFF_APP_URL=<your_app_url>
 ```
 
 ### Generate NextAuth Secret
+
 ```bash
 openssl rand -base64 32
 ```
 
 ### Test OAuth Locally
+
 1. Set environment variables in `.env.local`
 2. Run `bun run dev`
 3. Go to http://localhost:3000/login
 4. Click "Sign in with GitHub"
 
 ### Set Railway Variables
+
 ```bash
 railway variables set CODEBUFF_GITHUB_ID=your_id
 railway variables set CODEBUFF_GITHUB_SECRET=your_secret
@@ -276,6 +297,7 @@ railway variables set NEXT_PUBLIC_CODEBUFF_APP_URL=https://your-app.railway.app
 ---
 
 **Need Help?**
+
 - Codebuff Discord: https://codebuff.com/discord
 - GitHub OAuth Docs: https://docs.github.com/en/apps/oauth-apps
 - NextAuth Docs: https://next-auth.js.org

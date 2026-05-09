@@ -48,10 +48,12 @@ export const UsageBanner = ({ showTime }: { showTime: number }) => {
   const isClaudeConnected = isClaudeOAuthValid()
 
   // Fetch Claude quota data if connected
-  const { data: claudeQuota, isLoading: isClaudeLoading } = useClaudeQuotaQuery({
-    enabled: isClaudeConnected,
-    refetchInterval: 30 * 1000, // Refresh every 30 seconds when banner is open
-  })
+  const { data: claudeQuota, isLoading: isClaudeLoading } = useClaudeQuotaQuery(
+    {
+      enabled: isClaudeConnected,
+      refetchInterval: 30 * 1000, // Refresh every 30 seconds when banner is open
+    },
+  )
 
   const {
     data: apiData,
@@ -97,7 +99,9 @@ export const UsageBanner = ({ showTime }: { showTime: number }) => {
 
   const colorLevel = getBannerColorLevel(activeData.remainingBalance)
   const adCredits = activeData.balanceBreakdown?.ad
-  const renewalDate = activeData.next_quota_reset ? formatRenewalDate(activeData.next_quota_reset) : null
+  const renewalDate = activeData.next_quota_reset
+    ? formatRenewalDate(activeData.next_quota_reset)
+    : null
 
   return (
     <BottomBanner
@@ -115,7 +119,9 @@ export const UsageBanner = ({ showTime }: { showTime: number }) => {
             {/* Main stats row */}
             <box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 1 }}>
               <text style={{ fg: theme.muted }}>Session:</text>
-              <text style={{ fg: theme.foreground }}>{sessionCreditsUsed.toLocaleString()}</text>
+              <text style={{ fg: theme.foreground }}>
+                {sessionCreditsUsed.toLocaleString()}
+              </text>
               <text style={{ fg: theme.muted }}>·</text>
               <text style={{ fg: theme.muted }}>Remaining:</text>
               {isLoadingData ? (
@@ -126,7 +132,9 @@ export const UsageBanner = ({ showTime }: { showTime: number }) => {
                 </text>
               )}
               {adCredits != null && adCredits > 0 && (
-                <text style={{ fg: theme.muted }}>{`(${adCredits} from ads)`}</text>
+                <text
+                  style={{ fg: theme.muted }}
+                >{`(${adCredits} from ads)`}</text>
               )}
               {renewalDate && (
                 <>
@@ -148,22 +156,38 @@ export const UsageBanner = ({ showTime }: { showTime: number }) => {
               <text style={{ fg: theme.muted }}>Loading quota...</text>
             ) : claudeQuota ? (
               <box style={{ flexDirection: 'column', gap: 0 }}>
-                <box style={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                <box
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}
+                >
                   <text style={{ fg: theme.muted }}>5-hour:</text>
-                  <ProgressBar value={claudeQuota.fiveHourRemaining} width={15} />
+                  <ProgressBar
+                    value={claudeQuota.fiveHourRemaining}
+                    width={15}
+                  />
                   {claudeQuota.fiveHourResetsAt && (
                     <text style={{ fg: theme.muted }}>
-                      (resets in {formatResetTime(claudeQuota.fiveHourResetsAt)})
+                      (resets in {formatResetTime(claudeQuota.fiveHourResetsAt)}
+                      )
                     </text>
                   )}
                 </box>
                 {/* Only show 7-day bar if the user has a 7-day limit */}
                 {claudeQuota.sevenDayResetsAt && (
-                  <box style={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                  <box
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 1,
+                    }}
+                  >
                     <text style={{ fg: theme.muted }}>7-day: </text>
-                    <ProgressBar value={claudeQuota.sevenDayRemaining} width={15} />
+                    <ProgressBar
+                      value={claudeQuota.sevenDayRemaining}
+                      width={15}
+                    />
                     <text style={{ fg: theme.muted }}>
-                      (resets in {formatResetTime(claudeQuota.sevenDayResetsAt)})
+                      (resets in {formatResetTime(claudeQuota.sevenDayResetsAt)}
+                      )
                     </text>
                   </box>
                 )}

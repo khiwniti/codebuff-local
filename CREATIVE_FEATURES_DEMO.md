@@ -13,7 +13,7 @@ Try these fun commands in your Codebuff CLI:
 confetti
 party
 
-# Matrix-style code rain effect  
+# Matrix-style code rain effect
 matrix
 rain
 
@@ -25,11 +25,13 @@ type Welcome to the future of coding!
 ## 🌟 Enhanced UI Components
 
 ### Neon Gradient Button
+
 - Added hover glow effects
 - Subtle pulsing animation
 - Enhanced shadow transitions
 
 ### New GlitchText Component
+
 - Subtle glitch effects on hover (15% chance)
 - Configurable intensity levels
 - Perfect for terminal-themed UIs
@@ -37,7 +39,7 @@ type Welcome to the future of coding!
 ```tsx
 import { GlitchText } from '@/components/ui/terminal/glitch-text'
 
-<GlitchText triggerOnMount glitchIntensity="subtle">
+;<GlitchText triggerOnMount glitchIntensity="subtle">
   Codebuff CLI v1.5.0
 </GlitchText>
 ```
@@ -48,12 +50,14 @@ import { GlitchText } from '@/components/ui/terminal/glitch-text'
 **Display Name:** Chloe the Creative Catalyst
 
 ### Specialties:
+
 - 🎭 Interactive animations & effects
-- 🎪 Easter eggs & hidden features  
+- 🎪 Easter eggs & hidden features
 - 🌈 Visual flourishes & micro-interactions
 - 🎮 Interactive experiences & gamification
 
 ### Use Cases:
+
 ```bash
 # Example prompts for Chloe:
 @creative-catalyst Add a fun loading animation to my React app
@@ -98,4 +102,4 @@ These creative features were designed to make coding more joyful while maintaini
 
 ---
 
-*P.S. There might be more hidden creative features throughout the codebase... try exploring! 😉*
+_P.S. There might be more hidden creative features throughout the codebase... try exploring! 😉_

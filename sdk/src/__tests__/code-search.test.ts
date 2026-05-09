@@ -143,7 +143,11 @@ describe('codeSearch', () => {
         createRgJsonContext('app.ts', 1, 'import React from "react"'),
         createRgJsonContext('app.ts', 2, ''),
         createRgJsonMatch('app.ts', 3, 'export const main = () => {}'),
-        createRgJsonContext('utils.ts', 8, 'function validateInput(x: string) {'),
+        createRgJsonContext(
+          'utils.ts',
+          8,
+          'function validateInput(x: string) {',
+        ),
         createRgJsonContext('utils.ts', 9, '  return x.length > 0'),
         createRgJsonMatch('utils.ts', 10, 'export function helper() {}'),
       ].join('\n')
@@ -581,7 +585,9 @@ describe('codeSearch', () => {
       // Generate many matches that would exceed the limit
       const matches: string[] = []
       for (let i = 0; i < 50; i++) {
-        matches.push(createRgJsonMatch('file.ts', i, `test line ${i} with some content`))
+        matches.push(
+          createRgJsonMatch('file.ts', i, `test line ${i} with some content`),
+        )
       }
       const output = matches.join('\n')
 
@@ -647,7 +653,7 @@ describe('codeSearch', () => {
       expect(result[0].type).toBe('json')
       const value = result[0].value as any
       expect(value.stdout).toContain('file.ts:')
-      
+
       // Verify the args passed to spawn include the glob flag correctly
       expect(mockSpawn).toHaveBeenCalled()
       const spawnArgs = mockSpawn.mock.calls[0][1] as string[]
@@ -662,7 +668,11 @@ describe('codeSearch', () => {
         flags: '-g *.ts -g *.tsx',
       })
 
-      const output = createRgJsonMatch('file.tsx', 1, 'import React from "react"')
+      const output = createRgJsonMatch(
+        'file.tsx',
+        1,
+        'import React from "react"',
+      )
 
       mockProcess.stdout.emit('data', Buffer.from(output))
       mockProcess.emit('close', 0)
@@ -671,11 +681,13 @@ describe('codeSearch', () => {
       expect(result[0].type).toBe('json')
       const value = result[0].value as any
       expect(value.stdout).toContain('file.tsx:')
-      
+
       // Verify both glob patterns are passed correctly
       const spawnArgs = mockSpawn.mock.calls[0][1] as string[]
       // Should have two -g flags, each followed by its pattern
-      const gFlagIndices = spawnArgs.map((arg, i) => arg === '-g' ? i : -1).filter(i => i !== -1)
+      const gFlagIndices = spawnArgs
+        .map((arg, i) => (arg === '-g' ? i : -1))
+        .filter((i) => i !== -1)
       expect(gFlagIndices.length).toBe(2)
       expect(spawnArgs[gFlagIndices[0] + 1]).toBe('*.ts')
       expect(spawnArgs[gFlagIndices[1] + 1]).toBe('*.tsx')
@@ -688,13 +700,17 @@ describe('codeSearch', () => {
         flags: '-g *.ts -i -g *.tsx',
       })
 
-      const output = createRgJsonMatch('file.tsx', 1, 'import React from "react"')
+      const output = createRgJsonMatch(
+        'file.tsx',
+        1,
+        'import React from "react"',
+      )
 
       mockProcess.stdout.emit('data', Buffer.from(output))
       mockProcess.emit('close', 0)
 
       const result = await searchPromise
-      
+
       // Verify flags are preserved in order without deduplication
       const spawnArgs = mockSpawn.mock.calls[0][1] as string[]
       const flagsSection = spawnArgs.slice(0, spawnArgs.indexOf('--'))
@@ -702,9 +718,9 @@ describe('codeSearch', () => {
       expect(flagsSection).toContain('*.ts')
       expect(flagsSection).toContain('-i')
       expect(flagsSection).toContain('*.tsx')
-      
+
       // Count -g flags - should be 2, not deduplicated to 1
-      const gCount = flagsSection.filter(arg => arg === '-g').length
+      const gCount = flagsSection.filter((arg) => arg === '-g').length
       expect(gCount).toBe(2)
     })
   })

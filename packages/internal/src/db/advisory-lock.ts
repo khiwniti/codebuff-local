@@ -10,7 +10,8 @@ export const ADVISORY_LOCK_IDS = {
   DISCORD_BOT: 741852963,
 } as const
 
-export type AdvisoryLockId = (typeof ADVISORY_LOCK_IDS)[keyof typeof ADVISORY_LOCK_IDS]
+export type AdvisoryLockId =
+  (typeof ADVISORY_LOCK_IDS)[keyof typeof ADVISORY_LOCK_IDS]
 
 const HEALTH_CHECK_INTERVAL_MS = 30_000 // 30 seconds
 
@@ -40,7 +41,8 @@ export async function tryAcquireAdvisoryLock(lockId: AdvisoryLockId): Promise<{
   })
 
   try {
-    const result = await connection`SELECT pg_try_advisory_lock(${lockId}) as acquired`
+    const result =
+      await connection`SELECT pg_try_advisory_lock(${lockId}) as acquired`
     const acquired = result[0]?.acquired === true
 
     if (!acquired) {

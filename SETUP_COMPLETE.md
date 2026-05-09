@@ -77,24 +77,32 @@ bun run dev
 Before running Codebuff, you need to configure:
 
 ### 1. GitHub OAuth (Required)
+
 Follow `GITHUB_OAUTH_SETUP.md` to create a GitHub OAuth app and get:
+
 - `CODEBUFF_GITHUB_ID`
 - `CODEBUFF_GITHUB_SECRET`
 
 ### 2. AI API Keys (At least one required)
+
 Get API keys from:
+
 - **OpenAI**: https://platform.openai.com/api-keys → `OPENAI_API_KEY`
 - **Anthropic**: https://console.anthropic.com/ → `ANTHROPIC_API_KEY`
 - **Other providers**: OpenRouter, Claude Code, etc.
 
 ### 3. NextAuth Secret (Required)
+
 Generate a secure secret:
+
 ```bash
 openssl rand -base64 32
 ```
+
 Set this as `NEXTAUTH_SECRET` in your environment.
 
 ### 4. Database (Required)
+
 - **Local**: Use Docker Compose (see `packages/internal/src/db/docker-compose.yml`)
 - **Railway**: Add PostgreSQL through Railway dashboard (automatic)
 - **External**: Any PostgreSQL 16+ instance
@@ -163,18 +171,22 @@ railway open                # Open dashboard
 ## 🐛 Troubleshooting
 
 ### Build Issues
+
 - **Bun not found**: Make sure Bun is installed and in your PATH
 - **Dependencies failed**: Try `rm -rf node_modules && bun install`
 
 ### Database Issues
+
 - **Connection refused**: Ensure PostgreSQL is running and `DATABASE_URL` is correct
 - **Migration errors**: Make sure database exists and credentials are correct
 
 ### Authentication Issues
+
 - **GitHub OAuth errors**: Verify callback URL matches exactly
 - **NextAuth errors**: Check `NEXTAUTH_SECRET` is set and valid
 
 ### Railway Deployment Issues
+
 - **Build timeout**: Increase timeout in Railway settings
 - **Missing env vars**: Double-check all required variables are set
 

@@ -89,7 +89,9 @@ interface ClaudeQuotaResponse {
  * Returns the earliest reset time (whichever limit is more restrictive).
  * Returns null if fetch fails or no reset time is available.
  */
-export async function fetchClaudeOAuthResetTime(accessToken: string): Promise<Date | null> {
+export async function fetchClaudeOAuthResetTime(
+  accessToken: string,
+): Promise<Date | null> {
   try {
     const response = await fetch('https://api.anthropic.com/api/oauth/usage', {
       method: 'GET',
@@ -113,8 +115,12 @@ export async function fetchClaudeOAuthResetTime(accessToken: string): Promise<Da
     const fiveHour = data.five_hour
     const sevenDay = data.seven_day
 
-    const fiveHourRemaining = fiveHour ? Math.max(0, 100 - fiveHour.utilization) : 100
-    const sevenDayRemaining = sevenDay ? Math.max(0, 100 - sevenDay.utilization) : 100
+    const fiveHourRemaining = fiveHour
+      ? Math.max(0, 100 - fiveHour.utilization)
+      : 100
+    const sevenDayRemaining = sevenDay
+      ? Math.max(0, 100 - sevenDay.utilization)
+      : 100
 
     // Return the reset time for whichever limit is more restrictive (lower remaining)
     if (fiveHourRemaining <= sevenDayRemaining && fiveHour?.resets_at) {
@@ -164,10 +170,12 @@ type OpenRouterUsageAccounting = {
  *
  * If Claude OAuth credentials are available and the model is a Claude model,
  * returns an Anthropic direct model. Otherwise, returns the Codebuff backend model.
- * 
+ *
  * This function is async because it may need to refresh the OAuth token.
  */
-export async function getModelForRequest(params: ModelRequestParams): Promise<ModelResult> {
+export async function getModelForRequest(
+  params: ModelRequestParams,
+): Promise<ModelResult> {
   const { apiKey, model, skipClaudeOAuth } = params
 
   // Check if we should use Claude OAuth direct

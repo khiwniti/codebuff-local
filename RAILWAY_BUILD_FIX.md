@@ -3,6 +3,7 @@
 ## Problem
 
 Railway build was failing with error:
+
 ```
 error: Script not found "db:migrate"
 ```
@@ -10,6 +11,7 @@ error: Script not found "db:migrate"
 ## Root Cause
 
 The build command in `railway.json` and `nixpacks.toml` was trying to run:
+
 ```bash
 bun run db:migrate
 ```
@@ -21,6 +23,7 @@ However, `db:migrate` script doesn't exist in the root `package.json`. It exists
 Updated build commands to use the correct workspace paths:
 
 ### Before (Broken)
+
 ```json
 // railway.json
 {
@@ -34,6 +37,7 @@ Updated build commands to use the correct workspace paths:
 ```
 
 ### After (Fixed) ✅
+
 ```json
 // railway.json
 {
@@ -49,6 +53,7 @@ Updated build commands to use the correct workspace paths:
 ## Correct Commands
 
 ### Database Migration
+
 ```bash
 # Local
 bun --cwd packages/internal run db:migrate
@@ -58,6 +63,7 @@ railway run bun --cwd packages/internal run db:migrate
 ```
 
 ### Build Web
+
 ```bash
 # Local
 bun --cwd web run build
@@ -67,6 +73,7 @@ bun --cwd web run build
 ```
 
 ### Start Web Server
+
 ```bash
 # Local
 bun --cwd web run start

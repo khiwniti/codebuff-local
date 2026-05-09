@@ -10,7 +10,10 @@ import { UserBlockTextWithInlineCopy } from './user-content-copy'
 import { trimTrailingNewlines, isReasoningTextBlock } from './block-helpers'
 import { PlanBox } from '../renderers/plan-box'
 import { useTheme } from '../../hooks/use-theme'
-import { extractTextBlockMargins, extractHtmlBlockMargins } from '../../utils/block-margins'
+import {
+  extractTextBlockMargins,
+  extractHtmlBlockMargins,
+} from '../../utils/block-margins'
 import type {
   ContentBlock,
   TextContentBlock,
@@ -69,7 +72,10 @@ export const SingleBlock = memo(
           : textBlock.content.trim()
         const renderKey = `${messageId}-text-${idx}`
         const prevBlock = idx > 0 && blocks ? blocks[idx - 1] : null
-        const { marginTop, marginBottom } = extractTextBlockMargins(textBlock, prevBlock)
+        const { marginTop, marginBottom } = extractTextBlockMargins(
+          textBlock,
+          prevBlock,
+        )
         const explicitColor = textBlock.color
         const blockTextColor = explicitColor ?? textColor
 

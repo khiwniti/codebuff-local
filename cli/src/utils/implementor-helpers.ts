@@ -400,7 +400,9 @@ export function getFileChangeType(toolBlock: ToolContentBlock): FileChangeType {
  * Get aggregated file stats from all edit blocks.
  * Groups by file path and sums up the stats.
  */
-export function getFileStatsFromBlocks(blocks: ContentBlock[] | undefined): FileStats[] {
+export function getFileStatsFromBlocks(
+  blocks: ContentBlock[] | undefined,
+): FileStats[] {
   if (!blocks || blocks.length === 0) return []
 
   const fileMap = new Map<string, FileStats>()
@@ -408,7 +410,9 @@ export function getFileStatsFromBlocks(blocks: ContentBlock[] | undefined): File
   for (const block of blocks) {
     if (
       block.type === 'tool' &&
-      ALL_EDIT_TOOL_NAMES.includes(block.toolName as (typeof ALL_EDIT_TOOL_NAMES)[number])
+      ALL_EDIT_TOOL_NAMES.includes(
+        block.toolName as (typeof ALL_EDIT_TOOL_NAMES)[number],
+      )
     ) {
       const filePath = extractFilePath(block)
       if (!filePath) continue
@@ -456,7 +460,9 @@ export function buildActivityTimeline(
       }
     } else if (
       block.type === 'tool' &&
-      ALL_EDIT_TOOL_NAMES.includes(block.toolName as (typeof ALL_EDIT_TOOL_NAMES)[number])
+      ALL_EDIT_TOOL_NAMES.includes(
+        block.toolName as (typeof ALL_EDIT_TOOL_NAMES)[number],
+      )
     ) {
       const filePath = extractFilePath(block)
       const diff = extractDiff(block)

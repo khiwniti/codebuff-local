@@ -104,7 +104,10 @@ const definition: AgentDefinition = {
       toolName: 'add_message',
       input: {
         role: 'assistant',
-        content: 'I\'ll first gather context and prepare before starting the ' + CLI_NAME + ' CLI session.\n\n' +
+        content:
+          "I'll first gather context and prepare before starting the " +
+          CLI_NAME +
+          ' CLI session.\n\n' +
           'Let me read relevant files and understand the task to provide better guidance to the CLI.',
       },
       includeToolCall: false,
@@ -117,7 +120,8 @@ const definition: AgentDefinition = {
     const { toolResult } = yield {
       toolName: 'run_terminal_command',
       input: {
-        command: './scripts/tmux/tmux-cli.sh start --command "' + START_COMMAND + '"',
+        command:
+          './scripts/tmux/tmux-cli.sh start --command "' + START_COMMAND + '"',
         timeout_seconds: 30,
       },
     }
@@ -129,9 +133,12 @@ const definition: AgentDefinition = {
     const result = toolResult?.[0]
     if (result && result.type === 'json') {
       const value = result.value as Record<string, unknown>
-      const stdout = typeof value?.stdout === 'string' ? value.stdout.trim() : ''
-      const stderr = typeof value?.stderr === 'string' ? value.stderr.trim() : ''
-      const exitCode = typeof value?.exitCode === 'number' ? value.exitCode : undefined
+      const stdout =
+        typeof value?.stdout === 'string' ? value.stdout.trim() : ''
+      const stderr =
+        typeof value?.stderr === 'string' ? value.stderr.trim() : ''
+      const exitCode =
+        typeof value?.exitCode === 'number' ? value.exitCode : undefined
 
       if (!stdout && !stderr) {
         parseError = 'tmux-cli.sh returned empty output'
@@ -158,7 +165,8 @@ const definition: AgentDefinition = {
               script: 'tmux-cli.sh',
               issue: errorMsg,
               errorOutput: JSON.stringify(toolResult),
-              suggestedFix: 'Ensure tmux-cli.sh outputs the session name to stdout and exits with code 0. Check that tmux is installed.',
+              suggestedFix:
+                'Ensure tmux-cli.sh outputs the session name to stdout and exits with code 0. Check that tmux is installed.',
             },
           ],
           captures: [],
@@ -173,12 +181,23 @@ const definition: AgentDefinition = {
       toolName: 'add_message',
       input: {
         role: 'assistant',
-        content: 'I have started a ' + CLI_NAME + ' tmux session: `' + sessionName + '`\n\n' +
+        content:
+          'I have started a ' +
+          CLI_NAME +
+          ' tmux session: `' +
+          sessionName +
+          '`\n\n' +
           'I will use this session for all CLI interactions. The session name must be included in my final output.\n\n' +
-          'Now I\'ll proceed with the task using the helper scripts:\n' +
-          '- Send commands: `./scripts/tmux/tmux-cli.sh send "' + sessionName + '" "..."`\n' +
-          '- Capture output: `./scripts/tmux/tmux-cli.sh capture "' + sessionName + '" --label "..."`\n' +
-          '- Stop when done: `./scripts/tmux/tmux-cli.sh stop "' + sessionName + '"`',
+          "Now I'll proceed with the task using the helper scripts:\n" +
+          '- Send commands: `./scripts/tmux/tmux-cli.sh send "' +
+          sessionName +
+          '" "..."`\n' +
+          '- Capture output: `./scripts/tmux/tmux-cli.sh capture "' +
+          sessionName +
+          '" --label "..."`\n' +
+          '- Stop when done: `./scripts/tmux/tmux-cli.sh stop "' +
+          sessionName +
+          '"`',
       },
       includeToolCall: false,
     }

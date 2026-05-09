@@ -5,7 +5,6 @@ import { TEST_AGENT_RUNTIME_IMPL } from '@codebuff/common/testing/impl/agent-run
 import { getInitialSessionState } from '@codebuff/common/types/session-state'
 import {
   afterEach,
-
   beforeEach,
   describe,
   expect,
@@ -29,7 +28,11 @@ import type { ParamsExcluding } from '@codebuff/common/types/function-params'
 let agentRuntimeImpl: AgentRuntimeDeps & AgentRuntimeScopedDeps
 let runAgentStepBaseParams: ParamsExcluding<
   typeof runAgentStep,
-  'fileContext' | 'localAgentTemplates' | 'agentState' | 'prompt' | 'agentTemplate'
+  | 'fileContext'
+  | 'localAgentTemplates'
+  | 'agentState'
+  | 'prompt'
+  | 'agentTemplate'
 >
 
 import type { StreamChunk } from '@codebuff/common/types/contracts/llm'

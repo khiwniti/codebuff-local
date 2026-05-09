@@ -11,6 +11,7 @@ Run the automated script that will guide you through the process:
 ```
 
 This script will:
+
 - Ask for your GitHub username and repository name
 - Help you create the repository (using GitHub CLI if available)
 - Update git remotes
@@ -157,6 +158,7 @@ git log --oneline
 ```
 
 Visit your repository on GitHub:
+
 ```
 https://github.com/YOUR_USERNAME/YOUR_REPO_NAME
 ```
@@ -199,18 +201,23 @@ Your repository will include:
 ## Troubleshooting
 
 ### "Repository already exists"
+
 If the repository name is taken, choose a different name.
 
 ### "Permission denied"
+
 Check your authentication (token, SSH key, or GitHub CLI).
 
 ### "Nothing to commit"
+
 You may have already committed. Try `git push -u origin main` directly.
 
 ### "Remote already exists"
+
 Remove it first: `git remote remove origin`
 
 ### "Authentication failed"
+
 - Verify your token/password is correct
 - Check if token has `repo` scope
 - Try using GitHub CLI: `gh auth login`
