@@ -113,9 +113,7 @@ export function summarizeToolCall(
       return pattern ? `Code search: "${pattern}"` : 'Code search'
     }
     case 'glob': {
-      const patterns = input.patterns as
-        | Array<{ pattern: string }>
-        | undefined
+      const patterns = input.patterns as Array<{ pattern: string }> | undefined
       if (patterns && patterns.length > 0) {
         return `Glob: ${patterns.map((p) => p.pattern).join(', ')}`
       }
@@ -154,9 +152,7 @@ export function summarizeToolCall(
         | undefined
       const agentType = input.agent_type as string | undefined
       const prompt = input.prompt as string | undefined
-      const agentParams = input.params as
-        | Record<string, unknown>
-        | undefined
+      const agentParams = input.params as Record<string, unknown> | undefined
 
       if (agents && agents.length > 0) {
         const agentDetails = agents.map((a) => {
@@ -216,9 +212,7 @@ export function summarizeToolCall(
         if (incomplete.length === 0) {
           return `Todos: ${completed}/${todos.length} complete (all done!)`
         }
-        const remainingTasks = incomplete
-          .map((t) => `- ${t.task}`)
-          .join('\n')
+        const remainingTasks = incomplete.map((t) => `- ${t.task}`).join('\n')
         return `Todos: ${completed}/${todos.length} complete. Remaining:\n${remainingTasks}`
       }
       return 'Updated todos'
@@ -601,7 +595,11 @@ const definition: AgentDefinition = {
     // - Prune when context exceeds max, OR
     // - Prune when prompt cache will miss (>5 min gap) to take advantage of fresh context
     // If not, return messages with just the subagent-specific tags removed
-    if (agentState.contextTokenCount + TOKEN_COUNT_FUDGE_FACTOR <= maxContextLength && !cacheWillMiss) {
+    if (
+      agentState.contextTokenCount + TOKEN_COUNT_FUDGE_FACTOR <=
+        maxContextLength &&
+      !cacheWillMiss
+    ) {
       yield {
         toolName: 'set_messages',
         input: { messages: currentMessages },

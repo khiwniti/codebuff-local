@@ -21,5 +21,7 @@ export const handleSuggestFollowups = (async (params: {
   )
 
   await previousToolCallFinished
-  return { output: [{ type: 'json', value: { message: 'Followups suggested!' } }] }
+  return {
+    output: [{ type: 'json', value: { message: 'Followups suggested!' } }],
+  }
 }) satisfies CodebuffToolHandlerFunction<'suggest_followups'>

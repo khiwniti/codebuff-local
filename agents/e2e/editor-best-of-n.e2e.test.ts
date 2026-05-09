@@ -82,7 +82,7 @@ console.log(subtract(5, 3))
       // Check both output and sessionState since the agent output structure varies
       const sessionStr = JSON.stringify(run.sessionState)
       const allContent = (outputStr + sessionStr).toLowerCase()
-      
+
       const relevantTerms = [
         'multiply',
         'product',

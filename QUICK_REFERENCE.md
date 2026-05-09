@@ -25,31 +25,32 @@ railway run bun run db:migrate
 
 ## 🔑 Required Environment Variables
 
-| Variable | Description | How to Get |
-|----------|-------------|-----------|
-| `CODEBUFF_GITHUB_ID` | GitHub OAuth Client ID | See GITHUB_OAUTH_SETUP.md |
-| `CODEBUFF_GITHUB_SECRET` | GitHub OAuth Client Secret | See GITHUB_OAUTH_SETUP.md |
-| `NEXTAUTH_SECRET` | NextAuth secret (32+ chars) | `openssl rand -base64 32` |
-| `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | AI provider API key | platform.openai.com or console.anthropic.com |
-| `NEXT_PUBLIC_CODEBUFF_APP_URL` | Your app URL | From Railway deployment |
-| `DATABASE_URL` | PostgreSQL connection string | Auto-set by Railway |
+| Variable                                | Description                  | How to Get                                   |
+| --------------------------------------- | ---------------------------- | -------------------------------------------- |
+| `CODEBUFF_GITHUB_ID`                    | GitHub OAuth Client ID       | See GITHUB_OAUTH_SETUP.md                    |
+| `CODEBUFF_GITHUB_SECRET`                | GitHub OAuth Client Secret   | See GITHUB_OAUTH_SETUP.md                    |
+| `NEXTAUTH_SECRET`                       | NextAuth secret (32+ chars)  | `openssl rand -base64 32`                    |
+| `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | AI provider API key          | platform.openai.com or console.anthropic.com |
+| `NEXT_PUBLIC_CODEBUFF_APP_URL`          | Your app URL                 | From Railway deployment                      |
+| `DATABASE_URL`                          | PostgreSQL connection string | Auto-set by Railway                          |
 
 ## 📁 Important Files
 
-| File | Purpose |
-|------|---------|
-| `SETUP_COMPLETE.md` | Overview and getting started |
+| File                          | Purpose                           |
+| ----------------------------- | --------------------------------- |
+| `SETUP_COMPLETE.md`           | Overview and getting started      |
 | `RAILWAY_DEPLOYMENT_GUIDE.md` | Complete Railway deployment guide |
-| `GITHUB_OAUTH_SETUP.md` | GitHub OAuth configuration |
-| `setup-railway.sh` | Automated Railway setup |
-| `setup-railway-env.sh` | Interactive env vars setup |
-| `.env.railway.template` | All available env vars |
-| `railway.json` | Railway deployment config |
-| `nixpacks.toml` | Build configuration |
+| `GITHUB_OAUTH_SETUP.md`       | GitHub OAuth configuration        |
+| `setup-railway.sh`            | Automated Railway setup           |
+| `setup-railway-env.sh`        | Interactive env vars setup        |
+| `.env.railway.template`       | All available env vars            |
+| `railway.json`                | Railway deployment config         |
+| `nixpacks.toml`               | Build configuration               |
 
 ## 🛠️ Common Commands
 
 ### Local Development
+
 ```bash
 bun run dev              # Start all services
 bun run start-web        # Web server only
@@ -59,6 +60,7 @@ bun run db:studio        # Open database UI
 ```
 
 ### Railway
+
 ```bash
 railway login            # Login
 railway init             # New project
@@ -75,6 +77,7 @@ railway run <command>    # Run command
 ```
 
 ### Environment Setup
+
 ```bash
 # Generate NextAuth secret
 openssl rand -base64 32
@@ -122,13 +125,13 @@ codebuff/
 
 ## 🐛 Quick Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| OAuth redirect error | Check callback URL matches exactly |
-| Database connection failed | Verify `DATABASE_URL` is set |
-| Build timeout | Increase timeout in Railway settings |
-| Bun not found | Check `nixpacks.toml` includes bun |
-| Missing env vars | Run `railway variables` to verify |
+| Issue                      | Solution                             |
+| -------------------------- | ------------------------------------ |
+| OAuth redirect error       | Check callback URL matches exactly   |
+| Database connection failed | Verify `DATABASE_URL` is set         |
+| Build timeout              | Increase timeout in Railway settings |
+| Bun not found              | Check `nixpacks.toml` includes bun   |
+| Missing env vars           | Run `railway variables` to verify    |
 
 ## 📚 Learn More
 

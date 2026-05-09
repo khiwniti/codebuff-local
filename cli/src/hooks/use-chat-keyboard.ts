@@ -1,7 +1,12 @@
 import { useKeyboard } from '@opentui/react'
 import { useCallback, useRef } from 'react'
 
-import { hasClipboardImage, readClipboardText, readClipboardImageFilePath, getImageFilePathFromText } from '../utils/clipboard-image'
+import {
+  hasClipboardImage,
+  readClipboardText,
+  readClipboardImageFilePath,
+  getImageFilePathFromText,
+} from '../utils/clipboard-image'
 import { getProjectRoot } from '../project-files'
 import { reportActivity } from '../utils/activity-tracker'
 import {
@@ -197,7 +202,7 @@ function dispatchAction(
       return true
     case 'paste': {
       const cwd = getProjectRoot() ?? process.cwd()
-      
+
       // First, check if clipboard contains a copied image file (e.g., from Finder)
       // This is different from text - it's when you Cmd+C a file in Finder
       const copiedImagePath = readClipboardImageFilePath()
@@ -205,7 +210,7 @@ function dispatchAction(
         handlers.onPasteImagePath(copiedImagePath)
         return true
       }
-      
+
       // Next, read clipboard text to check if it's a file path
       // This handles the case where a file is dragged/dropped - we want to use
       // the file path, not any stale image data that might be in the clipboard
@@ -218,14 +223,14 @@ function dispatchAction(
           return true
         }
       }
-      
+
       // Check for actual image data in clipboard (screenshots, copied images)
       // This comes AFTER the file path check so dragged files take priority
       if (hasClipboardImage()) {
         handlers.onPasteImage()
         return true
       }
-      
+
       // Regular text paste
       if (text) {
         handlers.onPasteText(text)
@@ -278,7 +283,10 @@ export function useChatKeyboard({
 
         // Report keyboard activity for activity-aware features (throttled)
         const now = Date.now()
-        if (now - lastKeyboardActivityRef.current > KEYBOARD_ACTIVITY_THROTTLE_MS) {
+        if (
+          now - lastKeyboardActivityRef.current >
+          KEYBOARD_ACTIVITY_THROTTLE_MS
+        ) {
           lastKeyboardActivityRef.current = now
           reportActivity()
         }

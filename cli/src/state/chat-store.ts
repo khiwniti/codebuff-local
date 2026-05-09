@@ -213,7 +213,9 @@ type ChatStoreActions = {
   addPendingImage: (image: Omit<PendingImageAttachment, 'kind'>) => void
   removePendingImage: (path: string) => void
   clearPendingImages: () => void
-  addPendingTextAttachment: (attachment: Omit<PendingTextAttachment, 'kind'>) => void
+  addPendingTextAttachment: (
+    attachment: Omit<PendingTextAttachment, 'kind'>,
+  ) => void
   removePendingTextAttachment: (id: string) => void
   clearPendingTextAttachments: () => void
   addPendingBashMessage: (message: PendingBashMessage) => void
@@ -431,7 +433,9 @@ export const useChatStore = create<ChatStore>()(
       }),
 
     addPendingTextAttachment: (attachment) => {
-      useChatStore.getState().addPendingAttachment({ ...attachment, kind: 'text' })
+      useChatStore
+        .getState()
+        .addPendingAttachment({ ...attachment, kind: 'text' })
     },
 
     removePendingTextAttachment: (id) => {

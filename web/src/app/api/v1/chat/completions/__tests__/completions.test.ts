@@ -18,10 +18,7 @@ import type {
 } from '@codebuff/common/types/contracts/logger'
 
 describe('/api/v1/chat/completions POST endpoint', () => {
-  const mockUserData: Record<
-    string,
-    { id: string; banned: boolean }
-  > = {
+  const mockUserData: Record<string, { id: string; banned: boolean }> = {
     'test-api-key-123': {
       id: 'user-123',
       banned: false,
@@ -383,7 +380,9 @@ describe('/api/v1/chat/completions POST endpoint', () => {
       expect(response.status).toBe(403)
       const body = await response.json()
       expect(body.error).toBe('account_suspended')
-      expect(body.message).toContain('Your account has been suspended due to billing issues')
+      expect(body.message).toContain(
+        'Your account has been suspended due to billing issues',
+      )
       expect(body.message).toContain('to resolve this')
     })
   })

@@ -552,8 +552,11 @@ export async function consumeCreditsAndAddAgentStep(params: {
     priority: number
     expires_at: Date | null
   }> = []
-  let phase: 'fetch_grants' | 'consume_credits' | 'insert_message' | 'complete' =
-    'fetch_grants'
+  let phase:
+    | 'fetch_grants'
+    | 'consume_credits'
+    | 'insert_message'
+    | 'complete' = 'fetch_grants'
 
   try {
     const result = await withSerializableTransaction({

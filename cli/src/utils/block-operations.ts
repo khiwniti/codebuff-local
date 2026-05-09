@@ -250,7 +250,13 @@ const appendTextWithThinkParsingToBlocks = (
       const thinkingOpen =
         isLastSegment && !textToParse.endsWith(THINK_CLOSE_TAG)
       if (thinkingOpen) {
-        nextBlocks.push(createReasoningBlock(segment.content, thinkingOpen, generateThinkingId()))
+        nextBlocks.push(
+          createReasoningBlock(
+            segment.content,
+            thinkingOpen,
+            generateThinkingId(),
+          ),
+        )
       }
     } else {
       const prevBlock = nextBlocks[nextBlocks.length - 1]

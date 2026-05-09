@@ -12,7 +12,10 @@ import type {
   AgentRuntimeDeps,
   AgentRuntimeScopedDeps,
 } from '../../types/contracts/agent-runtime'
-import type { GetUserInfoFromApiKeyInput, UserColumn } from '../../types/contracts/database'
+import type {
+  GetUserInfoFromApiKeyInput,
+  UserColumn,
+} from '../../types/contracts/database'
 import type { ClientEnv, CiEnv } from '../../types/contracts/env'
 import type { Logger } from '../../types/contracts/logger'
 import type { PrintModeEvent } from '../../types/print-mode'

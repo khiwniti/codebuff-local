@@ -48,7 +48,10 @@ export const createBestOfNSelector2 = (options: {
               properties: {
                 id: { type: 'string' },
                 strategy: { type: 'string' },
-                content: { type: 'string', description: 'Unified diff of the proposed changes' },
+                content: {
+                  type: 'string',
+                  description: 'Unified diff of the proposed changes',
+                },
               },
               required: ['id', 'content'],
             },

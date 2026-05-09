@@ -23,7 +23,7 @@ function exitImageModeIfActive(): void {
  * Process an image file and add it to the pending images state.
  * This handles compression/resizing and caches the result so we don't
  * need to reprocess at send time.
- * 
+ *
  * @param replacePlaceholder - If provided, replaces an existing placeholder entry instead of adding new
  */
 export async function addPendingImageFromFile(
@@ -32,14 +32,14 @@ export async function addPendingImageFromFile(
   replacePlaceholder?: string,
 ): Promise<void> {
   const filename = path.basename(imagePath)
-  
+
   if (replacePlaceholder) {
     // Replace existing placeholder with actual image info (still processing)
     useChatStore.setState((state) => ({
       pendingAttachments: state.pendingAttachments.map((att) =>
         att.kind === 'image' && att.path === replacePlaceholder
           ? { ...att, path: imagePath, filename }
-          : att
+          : att,
       ),
     }))
   } else {
@@ -101,7 +101,7 @@ export async function addPendingImageFromBase64(
   // For base64 images (like clipboard), we already have the data
   // Check size and add directly
   const size = Math.round((base64Data.length * 3) / 4) // Approximate decoded size
-  
+
   useChatStore.getState().addPendingImage({
     path: tempPath || `clipboard:${filename}`,
     filename,
@@ -149,7 +149,7 @@ export function addPendingImageWithError(
     status: 'error',
     note,
   })
-  
+
   // Auto-remove error images after a delay
   setTimeout(() => {
     useChatStore.getState().removePendingImage(imagePath)
@@ -166,14 +166,14 @@ export async function validateAndAddImage(
   cwd: string,
 ): Promise<{ success: true } | { success: false; error: string }> {
   const resolvedPath = resolveFilePath(imagePath, cwd)
-  
+
   // Check if file exists
   if (!existsSync(resolvedPath)) {
     const error = 'file not found'
     addPendingImageWithError(imagePath, `❌ ${error}`)
     return { success: false, error }
   }
-  
+
   // Check if it's a supported format
   if (!isImageFile(resolvedPath)) {
     const ext = path.extname(imagePath).toLowerCase()
@@ -181,7 +181,7 @@ export async function validateAndAddImage(
     addPendingImageWithError(resolvedPath, `❌ ${error}`)
     return { success: false, error }
   }
-  
+
   // Process and add the image (addPendingImageFromFile handles exiting image mode on success)
   await addPendingImageFromFile(resolvedPath, cwd)
   return { success: true }
@@ -191,9 +191,11 @@ export async function validateAndAddImage(
  * Check if any pending images are still processing.
  */
 export function hasProcessingImages(): boolean {
-  return useChatStore.getState().pendingAttachments.some(
-    (att) => att.kind === 'image' && att.status === 'processing',
-  )
+  return useChatStore
+    .getState()
+    .pendingAttachments.some(
+      (att) => att.kind === 'image' && att.status === 'processing',
+    )
 }
 
 /**
@@ -207,5 +209,3 @@ export function capturePendingAttachments(): PendingAttachment[] {
   }
   return pendingAttachments
 }
-
-

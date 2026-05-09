@@ -26,74 +26,69 @@ interface ImageThumbnailProps {
  * - Background color for bottom pixel
  * - ▀ (upper half block) character
  */
-export const ImageThumbnail = memo(({
-  imagePath,
-  width,
-  height,
-  fallback,
-}: ImageThumbnailProps) => {
-  const [thumbnailData, setThumbnailData] = useState<ThumbnailData | null>(null)
+export const ImageThumbnail = memo(
+  ({ imagePath, width, height, fallback }: ImageThumbnailProps) => {
+    const [thumbnailData, setThumbnailData] = useState<ThumbnailData | null>(
+      null,
+    )
 
-  useEffect(() => {
-    let cancelled = false
+    useEffect(() => {
+      let cancelled = false
 
-    const loadThumbnail = async () => {
-      const data = await extractThumbnailColors(imagePath, width, height)
-      if (!cancelled) {
-        setThumbnailData(data)
+      const loadThumbnail = async () => {
+        const data = await extractThumbnailColors(imagePath, width, height)
+        if (!cancelled) {
+          setThumbnailData(data)
+        }
       }
+
+      loadThumbnail()
+
+      return () => {
+        cancelled = true
+      }
+    }, [imagePath, width, height])
+
+    if (!thumbnailData) {
+      return <>{fallback}</>
     }
 
-    loadThumbnail()
+    // Render the thumbnail using half-blocks
+    // Each row of our output combines 2 pixel rows from the image
+    const rows: React.ReactNode[] = []
 
-    return () => {
-      cancelled = true
-    }
-  }, [imagePath, width, height])
+    for (let rowIndex = 0; rowIndex < thumbnailData.height; rowIndex += 2) {
+      const topRow = thumbnailData.pixels[rowIndex]
+      const bottomRow = thumbnailData.pixels[rowIndex + 1] || topRow // Use top row if no bottom
 
-  if (!thumbnailData) {
-    return <>{fallback}</>
-  }
+      const cells: React.ReactNode[] = []
 
-  // Render the thumbnail using half-blocks
-  // Each row of our output combines 2 pixel rows from the image
-  const rows: React.ReactNode[] = []
-  
-  for (let rowIndex = 0; rowIndex < thumbnailData.height; rowIndex += 2) {
-    const topRow = thumbnailData.pixels[rowIndex]
-    const bottomRow = thumbnailData.pixels[rowIndex + 1] || topRow // Use top row if no bottom
-    
-    const cells: React.ReactNode[] = []
-    
-    for (let col = 0; col < thumbnailData.width; col++) {
-      const topPixel = topRow[col]
-      const bottomPixel = bottomRow[col]
-      
-      const fgColor = rgbToHex(topPixel.r, topPixel.g, topPixel.b)
-      const bgColor = rgbToHex(bottomPixel.r, bottomPixel.g, bottomPixel.b)
-      
-      cells.push(
-        <box
-          key={col}
-          style={{
-            backgroundColor: bgColor,
-          }}
-        >
-          <text style={{ fg: fgColor }}>▀</text>
-        </box>
+      for (let col = 0; col < thumbnailData.width; col++) {
+        const topPixel = topRow[col]
+        const bottomPixel = bottomRow[col]
+
+        const fgColor = rgbToHex(topPixel.r, topPixel.g, topPixel.b)
+        const bgColor = rgbToHex(bottomPixel.r, bottomPixel.g, bottomPixel.b)
+
+        cells.push(
+          <box
+            key={col}
+            style={{
+              backgroundColor: bgColor,
+            }}
+          >
+            <text style={{ fg: fgColor }}>▀</text>
+          </box>,
+        )
+      }
+
+      rows.push(
+        <box key={rowIndex} style={{ flexDirection: 'row' }}>
+          {cells}
+        </box>,
       )
     }
-    
-    rows.push(
-      <box key={rowIndex} style={{ flexDirection: 'row' }}>
-        {cells}
-      </box>
-    )
-  }
 
-  return (
-    <box style={{ flexDirection: 'column' }}>
-      {rows}
-    </box>
-  )
-})
+    return <box style={{ flexDirection: 'column' }}>{rows}</box>
+  },
+)

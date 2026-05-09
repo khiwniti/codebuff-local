@@ -11,7 +11,6 @@ import { NETWORK_ERROR_ID } from '../utils/validation-error-helpers'
 
 import type { LocalAgentInfo } from '../utils/local-agent-registry'
 
-
 interface ValidationErrorPopoverProps {
   errors: Array<{ id: string; message: string }>
   onOpenFeedback?: (options: {

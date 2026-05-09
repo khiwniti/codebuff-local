@@ -1,0 +1,110 @@
+# LiteLLM Configuration for Codebuff with NVIDIA NIM
+# =====================================================
+# This config enables Codebuff to use NVIDIA NIM (NVIDIA Inference Microservices)
+# as an AI model provider through LiteLLM as a proxy gateway.
+#
+# NVIDIA NIM provides OpenAI-compatible endpoints at https://integrate.api.nvidia.com/v1
+# LiteLLM translates requests so Codebuff can use any NIM-hosted model seamlessly.
+#
+# Usage:
+#   docker compose --profile litellm up
+#   # Or just LiteLLM: docker compose --profile litellm up litellm redis
+#
+# Environment variables (set in .env.local or docker-compose env):
+#   NVIDIA_API_KEY     - Your NVIDIA NIM API key (nvapi-...)
+#   LITELLM_MASTER_KEY - LiteLLM admin key for authentication
+
+model_list:
+  # ─── Tested & Working Models ✅ ──────────────────────────────────
+
+  # Llama 3.1 70B - Primary coding model
+  - model_name: nim-coder
+    litellm_params:
+      model: openai/meta/llama-3.1-70b-instruct
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+  # Llama 3.3 70B - Fast coding model
+  - model_name: nim-fast
+    litellm_params:
+      model: openai/meta/llama-3.3-70b-instruct
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+  # Mistral Large 3 675B - Highest quality model
+  - model_name: nim-mistral-large
+    litellm_params:
+      model: openai/mistralai/mistral-large-3-675b-instruct-2512
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+  # Llama 4 Maverick - Mixture of Experts model
+  - model_name: nim-llama4
+    litellm_params:
+      model: openai/meta/llama-4-maverick-17b-128e-instruct
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+  # Moonshot Kimi K2 - Strong coding and reasoning
+  - model_name: nim-kimi-k2
+    litellm_params:
+      model: openai/moonshotai/kimi-k2-instruct
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+  # ─── Additional Models (availability varies by account) ──────────
+
+  # DeepSeek V4 Flash
+  - model_name: nim-deepseek
+    litellm_params:
+      model: openai/deepseek-ai/deepseek-v4-flash
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+  # Qwen 3 Coder 480B
+  - model_name: nim-qwen-coder
+    litellm_params:
+      model: openai/qwen/qwen3-coder-480b-a35b-instruct
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+  # Codestral 22B (Mistral coding specialist)
+  - model_name: nim-codestral
+    litellm_params:
+      model: openai/mistralai/codestral-22b-instruct-v0.1
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY
+      drop_params: true
+
+# ─── General Settings ─────────────────────────────────────────────
+litellm_settings:
+  num_retries: 2
+  request_timeout: 120
+  fallbacks:
+    - nim-coder:
+        - nim-fast
+        - nim-llama4
+        - nim-kimi-k2
+    - nim-fast:
+        - nim-coder
+        - nim-llama4
+    - nim-deepseek:
+        - nim-coder
+        - nim-fast
+
+# ─── Router Settings ──────────────────────────────────────────────
+router_settings:
+  routing_strategy: simple-shuffle
+  model_group_alias:
+    # Map common Codebuff/OpenRouter model names to NIM models
+    "anthropic/claude-sonnet-4": nim-coder
+    "anthropic/claude-haiku-3.5": nim-fast
+    "openai/gpt-4o": nim-coder
+    "openai/gpt-4o-mini": nim-fast

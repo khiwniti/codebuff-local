@@ -445,13 +445,13 @@ export const LoginModal = ({
             >
               <text style={{ wrapMode: 'word' }}>
                 <span fg={theme.muted}>
-                  {isNarrow ? 'Or copy URL:' : "Or copy this URL if browser didn't open:"}
+                  {isNarrow
+                    ? 'Or copy URL:'
+                    : "Or copy this URL if browser didn't open:"}
                 </span>
               </text>
               <text style={{ wrapMode: 'word' }}>
-                <span fg={theme.muted}>
-                  {loginUrl}
-                </span>
+                <span fg={theme.muted}>{loginUrl}</span>
               </text>
             </box>
           </box>

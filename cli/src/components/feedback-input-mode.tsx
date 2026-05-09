@@ -114,10 +114,14 @@ const FeedbackTextSection: React.FC<FeedbackTextSectionProps> = ({
             onCursorChange(cursor + 1)
             return true
           }}
-          onPaste={createTextPasteHandler(value, cursor, ({ text, cursorPosition }) => {
-            onChange(text)
-            onCursorChange(cursorPosition)
-          })}
+          onPaste={createTextPasteHandler(
+            value,
+            cursor,
+            ({ text, cursorPosition }) => {
+              onChange(text)
+              onCursorChange(cursorPosition)
+            },
+          )}
           placeholder={placeholder}
           focused={inputFocused}
           maxHeight={5}

@@ -5,6 +5,7 @@
 All 12 services in the `codebuff-local` Railway project were **FAILED** due to a build script mismatch.
 
 ### Error
+
 ```
 error: Script not found "db:migrate"
 error: Script not found "build:web"
@@ -30,6 +31,7 @@ These scripts delegate to the correct package-specific build commands.
 ## Next Steps
 
 ### 1. Test Locally (Optional)
+
 ```bash
 cd /teamspace/studios/this_studio/codebuff-local
 bun run db:migrate  # Should work now
@@ -37,6 +39,7 @@ bun run build:web   # Should work now
 ```
 
 ### 2. Deploy to Railway
+
 ```bash
 # Option A: Deploy all services
 railway up
@@ -51,6 +54,7 @@ git push
 ```
 
 ### 3. Monitor Deployment
+
 ```bash
 # Check status
 railway service status --all
@@ -63,7 +67,9 @@ railway deployment list --service @codebuff/web
 ```
 
 ### 4. Verify Services
+
 Once deployed, check the health endpoint:
+
 ```bash
 # Get the web service URL
 railway domain --service @codebuff/web
@@ -81,6 +87,7 @@ curl https://your-service-url.railway.app/api/health
 ## Affected Services
 
 All services should now build successfully:
+
 - @codebuff/web ⭐ (main service)
 - @codebuff/cli
 - @codebuff/internal

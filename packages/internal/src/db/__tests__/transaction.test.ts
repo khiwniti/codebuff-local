@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from 'bun:test'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  mock,
+  spyOn,
+} from 'bun:test'
 import { createPostgresError } from '@codebuff/common/testing/errors'
 
 import {
@@ -12,7 +20,9 @@ describe('transaction error handling', () => {
     describe('Class 40 — Transaction Rollback errors', () => {
       it('should return description for serialization_failure (40001)', () => {
         const error = { code: '40001' }
-        expect(getRetryableErrorDescription(error)).toBe('serialization_failure')
+        expect(getRetryableErrorDescription(error)).toBe(
+          'serialization_failure',
+        )
       })
 
       it('should return description for statement_completion_unknown (40003)', () => {
@@ -223,7 +233,9 @@ describe('transaction error handling', () => {
 
       it('should skip non-PG string codes and find real PG code in cause', () => {
         const error = { code: 'FETCH_ERROR', cause: { code: '40001' } }
-        expect(getRetryableErrorDescription(error)).toBe('serialization_failure')
+        expect(getRetryableErrorDescription(error)).toBe(
+          'serialization_failure',
+        )
       })
 
       it('should skip ECONNRESET and find PG code deeper in chain', () => {
@@ -431,7 +443,9 @@ describe('withSerializableTransaction', () => {
       const result = await withSerializableTransaction({
         callback: async () => 'success',
         context: { userId: 'test-user' },
-        logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+        logger: mockLogger as unknown as Parameters<
+          typeof withSerializableTransaction
+        >[0]['logger'],
       })
 
       expect(result).toBe('success')
@@ -450,7 +464,9 @@ describe('withSerializableTransaction', () => {
       await withSerializableTransaction({
         callback: async () => 'result',
         context: {},
-        logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+        logger: mockLogger as unknown as Parameters<
+          typeof withSerializableTransaction
+        >[0]['logger'],
       })
 
       expect(transactionSpy).toHaveBeenCalled()
@@ -473,7 +489,9 @@ describe('withSerializableTransaction', () => {
       const result = await withSerializableTransaction({
         callback: async () => 'success after retry',
         context: { userId: 'test-user' },
-        logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+        logger: mockLogger as unknown as Parameters<
+          typeof withSerializableTransaction
+        >[0]['logger'],
       })
 
       expect(result).toBe('success after retry')
@@ -496,7 +514,9 @@ describe('withSerializableTransaction', () => {
       const result = await withSerializableTransaction({
         callback: async () => 'success after retries',
         context: {},
-        logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+        logger: mockLogger as unknown as Parameters<
+          typeof withSerializableTransaction
+        >[0]['logger'],
       })
 
       expect(result).toBe('success after retries')
@@ -518,7 +538,9 @@ describe('withSerializableTransaction', () => {
       const result = await withSerializableTransaction({
         callback: async () => 'success',
         context: {},
-        logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+        logger: mockLogger as unknown as Parameters<
+          typeof withSerializableTransaction
+        >[0]['logger'],
       })
 
       expect(result).toBe('success')
@@ -540,7 +562,9 @@ describe('withSerializableTransaction', () => {
       await withSerializableTransaction({
         callback: async () => 'result',
         context: { userId: 'user-123', operationId: 'op-456' },
-        logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+        logger: mockLogger as unknown as Parameters<
+          typeof withSerializableTransaction
+        >[0]['logger'],
       })
 
       // Verify logging was called with proper context
@@ -572,7 +596,9 @@ describe('withSerializableTransaction', () => {
         withSerializableTransaction({
           callback: async () => 'should not reach',
           context: {},
-          logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+          logger: mockLogger as unknown as Parameters<
+            typeof withSerializableTransaction
+          >[0]['logger'],
         }),
       ).rejects.toThrow('unique violation')
 
@@ -592,7 +618,9 @@ describe('withSerializableTransaction', () => {
         withSerializableTransaction({
           callback: async () => 'should not reach',
           context: {},
-          logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+          logger: mockLogger as unknown as Parameters<
+            typeof withSerializableTransaction
+          >[0]['logger'],
         }),
       ).rejects.toThrow('syntax error')
 
@@ -612,7 +640,9 @@ describe('withSerializableTransaction', () => {
         withSerializableTransaction({
           callback: async () => 'should not reach',
           context: {},
-          logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+          logger: mockLogger as unknown as Parameters<
+            typeof withSerializableTransaction
+          >[0]['logger'],
         }),
       ).rejects.toThrow('foreign key violation')
 
@@ -626,12 +656,12 @@ describe('withSerializableTransaction', () => {
     beforeEach(() => {
       // Mock setTimeout to execute callbacks immediately (no delay)
       // This speeds up the test by eliminating exponential backoff waits
-      setTimeoutSpy = spyOn(globalThis, 'setTimeout').mockImplementation(
-        ((callback: () => void) => {
-          callback()
-          return 0 as unknown as NodeJS.Timeout
-        }) as typeof setTimeout,
-      )
+      setTimeoutSpy = spyOn(globalThis, 'setTimeout').mockImplementation(((
+        callback: () => void,
+      ) => {
+        callback()
+        return 0 as unknown as NodeJS.Timeout
+      }) as typeof setTimeout)
     })
 
     afterEach(() => {
@@ -651,7 +681,9 @@ describe('withSerializableTransaction', () => {
         withSerializableTransaction({
           callback: async () => 'should not reach',
           context: {},
-          logger: mockLogger as unknown as Parameters<typeof withSerializableTransaction>[0]['logger'],
+          logger: mockLogger as unknown as Parameters<
+            typeof withSerializableTransaction
+          >[0]['logger'],
         }),
       ).rejects.toThrow('persistent serialization failure')
 

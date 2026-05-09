@@ -180,4 +180,3 @@ describe('CopyButton - copied state reset timing', () => {
     expect(activeTimers.length).toBe(1)
   })
 })
-

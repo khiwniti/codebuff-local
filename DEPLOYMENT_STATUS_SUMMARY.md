@@ -24,6 +24,7 @@ Using Railway MCP server investigation and historical logs, identified critical 
 **File:** `/Dockerfile`
 
 **Multi-stage Build Process:**
+
 ```dockerfile
 Stage 1 (deps)    → Install dependencies with npm ci
 Stage 2 (builder) → Build Next.js application
@@ -31,6 +32,7 @@ Stage 3 (runner)  → Minimal production runtime
 ```
 
 **Key Features:**
+
 - Node.js 20 Alpine for Railway compatibility
 - Non-root user (nextjs:nodejs) for security
 - Built-in health check configuration
@@ -42,9 +44,10 @@ Stage 3 (runner)  → Minimal production runtime
 **File:** `/.dockerignore`
 
 Excludes 77+ unnecessary files:
+
 - node_modules (will be installed fresh)
 - Build outputs (.next, dist, coverage)
-- Development files (.env*.local, .vscode)
+- Development files (.env\*.local, .vscode)
 - Tests and documentation
 - Railway config files (not needed in container)
 
@@ -68,6 +71,7 @@ restartPolicyMaxRetries = 3
 ```
 
 **This ensures:**
+
 - Railway uses custom Dockerfile (not auto-detected Nixpacks)
 - Correct start command with explicit path
 - Proper health check endpoint
@@ -86,6 +90,7 @@ restartPolicyMaxRetries = 3
 **File:** `/DOCKER_DEPLOYMENT_FIX.md`
 
 Complete deployment guide including:
+
 - Problem analysis
 - Solution architecture
 - Environment variables checklist
@@ -98,6 +103,7 @@ Complete deployment guide including:
 **Commit:** `6987a99` - "fix: add custom Dockerfile for Railway deployment"
 
 **Files Changed:**
+
 - `.agents/railway.ts` (modified)
 - `.dockerignore` (new, 77 lines)
 - `DOCKER_DEPLOYMENT_FIX.md` (new, 218 lines)
@@ -116,19 +122,22 @@ Complete deployment guide including:
 **URL:** https://railway.com/project/bfdf5d68-2243-4458-b922-a075645621e4
 
 **Verify:**
+
 - [ ] New deployment triggered from commit `6987a99`
 - [ ] Builder shows "Dockerfile" (not "Nixpacks")
 - [ ] Build status (should show 3 stages: deps, builder, runner)
 - [ ] Deployment status (Building → Deploying → Active)
 
 **Timeline:**
+
 - Docker build: 5-10 minutes (multi-stage build)
 - Deployment: 1-2 minutes
 - Health check: Up to 100 seconds
 
 ### 2. ⏳ Verify Environment Variables
 
-**Required Build-time Variables (NEXT_PUBLIC_*):**
+**Required Build-time Variables (NEXT*PUBLIC*\*):**
+
 ```bash
 NEXT_PUBLIC_CB_ENVIRONMENT=prod
 NEXT_PUBLIC_CODEBUFF_APP_URL=https://codebuffweb-production.up.railway.app
@@ -141,6 +150,7 @@ NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL=<your_url>
 ```
 
 **Required Runtime Variables:**
+
 ```bash
 DATABASE_URL=<auto-set by Railway PostgreSQL>
 NEXTAUTH_SECRET=<generate: openssl rand -base64 32>
@@ -160,6 +170,7 @@ Railway Dashboard → Service (@codebuff/web) → Variables tab
 ### 3. ⏳ Monitor Build Logs
 
 **Expected Success Pattern:**
+
 ```
 ✅ Cloning repository
 ✅ Detected Dockerfile
@@ -176,6 +187,7 @@ Railway Dashboard → Service (@codebuff/web) → Variables tab
 ```
 
 **Potential Issues:**
+
 ```
 ❌ Missing NEXT_PUBLIC_* variables → Build fails during Next.js build
 ❌ npm ci fails → Check package-lock.json or use npm install
@@ -192,6 +204,7 @@ curl https://codebuffweb-production.up.railway.app/api/healthz
 ```
 
 **Expected Response (Success):**
+
 ```json
 {
   "status": "ok",
@@ -203,6 +216,7 @@ curl https://codebuffweb-production.up.railway.app/api/healthz
 **HTTP Status:** 200 OK
 
 **If 404 or 503:**
+
 - Check if deployment is still in progress
 - Verify health check path in railway.toml
 - Check application logs for startup errors
@@ -214,11 +228,13 @@ curl https://codebuffweb-production.up.railway.app/
 ```
 
 **Expected:**
+
 - HTTP 200 OK
 - Next.js HTML response
 - No Railway fallback header
 
 **If Still Getting 404 with `x-railway-fallback: true`:**
+
 - Health check hasn't passed yet
 - Container not ready
 - Check logs for errors
@@ -242,10 +258,12 @@ npm run db:migrate
 **Current State:** 12 services detected (11 are unnecessary)
 
 **Keep:**
+
 - ✅ @codebuff/web (main application)
 - ✅ PostgreSQL (database)
 
 **Delete from Railway Dashboard:**
+
 - ❌ @codebuff/build-tools
 - ❌ @codebuff/agent-runtime
 - ❌ @codebuff/code-map
@@ -318,37 +336,41 @@ curl -s -D - https://codebuffweb-production.up.railway.app/ -o /dev/null | grep 
 
 ## Troubleshooting Quick Reference
 
-| Issue | Check | Solution |
-|-------|-------|----------|
-| Build fails at deps stage | package.json, package-lock.json | Ensure lock file committed |
-| Build fails at Next.js build | NEXT_PUBLIC_* env vars | Add all build-time variables |
-| Container starts then crashes | Runtime env vars, logs | Check DATABASE_URL, API keys |
-| Health check timeout | /api/healthz endpoint | Verify endpoint exists, DB connected |
-| 404 with railway fallback | Deployment status | Wait for health check to pass |
-| Port binding errors | PORT env var | Railway auto-sets, shouldn't need manual config |
+| Issue                         | Check                           | Solution                                        |
+| ----------------------------- | ------------------------------- | ----------------------------------------------- |
+| Build fails at deps stage     | package.json, package-lock.json | Ensure lock file committed                      |
+| Build fails at Next.js build  | NEXT*PUBLIC*\* env vars         | Add all build-time variables                    |
+| Container starts then crashes | Runtime env vars, logs          | Check DATABASE_URL, API keys                    |
+| Health check timeout          | /api/healthz endpoint           | Verify endpoint exists, DB connected            |
+| 404 with railway fallback     | Deployment status               | Wait for health check to pass                   |
+| Port binding errors           | PORT env var                    | Railway auto-sets, shouldn't need manual config |
 
 ---
 
 ## Next Steps
 
 ### Immediate (Within 5-10 minutes):
+
 1. Check Railway dashboard for build progress
 2. Monitor build logs for errors
 3. Verify all environment variables are set
 
 ### After Build Completes (10-15 minutes):
+
 1. Check deployment logs for startup
 2. Test health endpoint
 3. Verify application access
 4. Check for any runtime errors
 
 ### Post-Deployment (15-30 minutes):
+
 1. Run database migrations
 2. Test core functionality
 3. Clean up unnecessary services
 4. Configure custom domain (optional)
 
 ### Long-term:
+
 1. Set up monitoring and alerts
 2. Configure backups
 3. Document environment-specific settings

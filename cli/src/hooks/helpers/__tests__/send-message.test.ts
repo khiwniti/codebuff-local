@@ -28,12 +28,14 @@ ensureEnv()
 
 const { useChatStore } = await import('../../../state/chat-store')
 const { createStreamController } = await import('../../stream-state')
-const { setupStreamingContext, handleRunError, finalizeQueueState, resetEarlyReturnState } = await import(
-  '../send-message'
-)
-const { createBatchedMessageUpdater } = await import(
-  '../../../utils/message-updater'
-)
+const {
+  setupStreamingContext,
+  handleRunError,
+  finalizeQueueState,
+  resetEarlyReturnState,
+} = await import('../send-message')
+const { createBatchedMessageUpdater } =
+  await import('../../../utils/message-updater')
 import { createPaymentRequiredError } from '@codebuff/sdk'
 
 const createMockTimerController = (): SendMessageTimerController & {
@@ -332,9 +334,15 @@ describe('finalizeQueueState', () => {
     const isProcessingQueueRef = { current: true }
 
     finalizeQueueState({
-      setStreamStatus: (status) => { streamStatus = status },
-      setCanProcessQueue: (can) => { canProcessQueue = can },
-      updateChainInProgress: (value) => { chainInProgress = value },
+      setStreamStatus: (status) => {
+        streamStatus = status
+      },
+      setCanProcessQueue: (can) => {
+        canProcessQueue = can
+      },
+      updateChainInProgress: (value) => {
+        chainInProgress = value
+      },
       isProcessingQueueRef,
     })
 
@@ -351,10 +359,18 @@ describe('finalizeQueueState', () => {
     let chainInProgress = true
 
     finalizeQueueState({
-      setStreamStatus: (status) => { streamStatus = status },
-      setCanProcessQueue: () => { canProcessQueueCalled = true },
-      updateChainInProgress: (value) => { chainInProgress = value },
-      resumeQueue: () => { resumeQueueCalled = true },
+      setStreamStatus: (status) => {
+        streamStatus = status
+      },
+      setCanProcessQueue: () => {
+        canProcessQueueCalled = true
+      },
+      updateChainInProgress: (value) => {
+        chainInProgress = value
+      },
+      resumeQueue: () => {
+        resumeQueueCalled = true
+      },
     })
 
     expect(streamStatus).toBe('idle')
@@ -369,7 +385,9 @@ describe('finalizeQueueState', () => {
 
     finalizeQueueState({
       setStreamStatus: () => {},
-      setCanProcessQueue: (can) => { canProcessQueue = can },
+      setCanProcessQueue: (can) => {
+        canProcessQueue = can
+      },
       updateChainInProgress: () => {},
       isQueuePausedRef,
     })
@@ -606,12 +624,12 @@ describe('handleRunError', () => {
     // Create an error that matches the real AI_APICallError structure
     const contextLengthError = Object.assign(
       new Error(
-        "This endpoint's maximum context length is 200000 tokens. However, you requested about 201209 tokens (158536 of text input, 10673 of tool input, 32000 in the output). Please reduce the length of either one, or use the \"middle-out\" transform to compress your prompt automatically."
+        'This endpoint\'s maximum context length is 200000 tokens. However, you requested about 201209 tokens (158536 of text input, 10673 of tool input, 32000 in the output). Please reduce the length of either one, or use the "middle-out" transform to compress your prompt automatically.',
       ),
       {
         name: 'AI_APICallError',
         statusCode: 400,
-      }
+      },
     )
 
     let streamStatus = 'streaming' as StreamStatus
@@ -644,10 +662,14 @@ describe('handleRunError', () => {
     expect(aiMessage!.content).toBe('Partial streamed content before error')
 
     // Blocks should be preserved
-    expect(aiMessage!.blocks).toEqual([{ type: 'text', content: 'some block content' }])
+    expect(aiMessage!.blocks).toEqual([
+      { type: 'text', content: 'some block content' },
+    ])
 
     // Error should be stored in userError (displayed in UserErrorBanner)
-    expect(aiMessage!.userError).toContain('maximum context length is 200000 tokens')
+    expect(aiMessage!.userError).toContain(
+      'maximum context length is 200000 tokens',
+    )
     expect(aiMessage!.userError).toContain('201209 tokens')
 
     // Message should be marked complete
@@ -732,7 +754,9 @@ describe('resetEarlyReturnState', () => {
       let chainInProgress = true
 
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
         setCanProcessQueue: () => {},
       })
 
@@ -745,7 +769,9 @@ describe('resetEarlyReturnState', () => {
 
       resetEarlyReturnState({
         updateChainInProgress: () => {},
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isQueuePausedRef,
       })
 
@@ -758,7 +784,9 @@ describe('resetEarlyReturnState', () => {
 
       resetEarlyReturnState({
         updateChainInProgress: () => {},
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isQueuePausedRef,
       })
 
@@ -792,7 +820,9 @@ describe('resetEarlyReturnState', () => {
 
       resetEarlyReturnState({
         updateChainInProgress: () => {},
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         // No isQueuePausedRef - should default to !undefined = true
       })
 
@@ -808,8 +838,12 @@ describe('resetEarlyReturnState', () => {
       const isQueuePausedRef = { current: false }
 
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })
@@ -826,8 +860,12 @@ describe('resetEarlyReturnState', () => {
       const isQueuePausedRef = { current: true }
 
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })
@@ -847,8 +885,12 @@ describe('resetEarlyReturnState', () => {
 
       // Simulating what happens after catching validation exception
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })
@@ -865,7 +907,9 @@ describe('resetEarlyReturnState', () => {
 
       resetEarlyReturnState({
         updateChainInProgress: () => {},
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })
@@ -887,8 +931,12 @@ describe('resetEarlyReturnState', () => {
 
       // After exception, reset is called
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })
@@ -907,8 +955,12 @@ describe('resetEarlyReturnState', () => {
       const isQueuePausedRef = { current: false }
 
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })
@@ -927,8 +979,12 @@ describe('resetEarlyReturnState', () => {
       const isQueuePausedRef = { current: false }
 
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })
@@ -948,8 +1004,12 @@ describe('resetEarlyReturnState', () => {
       const isQueuePausedRef = { current: true } // User explicitly paused
 
       resetEarlyReturnState({
-        updateChainInProgress: (value) => { chainInProgress = value },
-        setCanProcessQueue: (can) => { canProcessQueue = can },
+        updateChainInProgress: (value) => {
+          chainInProgress = value
+        },
+        setCanProcessQueue: (can) => {
+          canProcessQueue = can
+        },
         isProcessingQueueRef,
         isQueuePausedRef,
       })

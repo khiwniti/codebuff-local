@@ -85,7 +85,8 @@ describe('grant-credits', () => {
         }))
 
         // Need to re-import after mocking
-        const { triggerMonthlyResetAndGrant: fn } = await import('../grant-credits')
+        const { triggerMonthlyResetAndGrant: fn } =
+          await import('../grant-credits')
 
         const result = await fn({
           userId: 'user-123',
@@ -106,7 +107,8 @@ describe('grant-credits', () => {
           }),
         }))
 
-        const { triggerMonthlyResetAndGrant: fn } = await import('../grant-credits')
+        const { triggerMonthlyResetAndGrant: fn } =
+          await import('../grant-credits')
 
         const result = await fn({
           userId: 'user-123',
@@ -126,7 +128,8 @@ describe('grant-credits', () => {
           }),
         }))
 
-        const { triggerMonthlyResetAndGrant: fn } = await import('../grant-credits')
+        const { triggerMonthlyResetAndGrant: fn } =
+          await import('../grant-credits')
 
         const result = await fn({
           userId: 'user-123',
@@ -143,7 +146,8 @@ describe('grant-credits', () => {
           }),
         }))
 
-        const { triggerMonthlyResetAndGrant: fn } = await import('../grant-credits')
+        const { triggerMonthlyResetAndGrant: fn } =
+          await import('../grant-credits')
 
         await expect(
           fn({
@@ -165,7 +169,8 @@ describe('grant-credits', () => {
           }),
         }))
 
-        const { triggerMonthlyResetAndGrant: fn } = await import('../grant-credits')
+        const { triggerMonthlyResetAndGrant: fn } =
+          await import('../grant-credits')
 
         const result = await fn({
           userId: 'user-123',

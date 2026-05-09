@@ -109,10 +109,9 @@ function sendAnalyticsAndLog(
       projectRoot = undefined
     }
     if (projectRoot) {
-      const logTarget =
-        IS_DEV
-          ? path.join(projectRoot, 'debug', 'cli.jsonl')
-          : path.join(getCurrentChatDir(), 'log.jsonl')
+      const logTarget = IS_DEV
+        ? path.join(projectRoot, 'debug', 'cli.jsonl')
+        : path.join(getCurrentChatDir(), 'log.jsonl')
 
       setLogPath(logTarget)
     }
@@ -202,7 +201,9 @@ export const logger: Record<LogLevel, pino.LogFn> = Object.fromEntries(
 
 setAnalyticsErrorLogger((error, context) => {
   const err =
-    error instanceof Error ? error : new Error(typeof error === 'string' ? error : 'Unknown analytics error')
+    error instanceof Error
+      ? error
+      : new Error(typeof error === 'string' ? error : 'Unknown analytics error')
 
   logger.warn(
     {

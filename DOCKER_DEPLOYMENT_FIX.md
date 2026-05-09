@@ -1,17 +1,21 @@
 # Docker Deployment Fix for Railway
 
 ## Problem Summary
+
 Railway deployment was failing because:
+
 1. Container started but start command never executed
 2. Multiple configuration approaches failed (nixpacks.toml, railway.json, dashboard-only)
 3. 12 unnecessary services were created from monorepo auto-detection
 
 ## Solution
+
 Created custom Dockerfile with multi-stage build for full control over the deployment process.
 
 ## Files Created/Modified
 
 ### 1. `/Dockerfile` - Multi-stage Docker build
+
 - **Stage 1 (deps)**: Install dependencies
 - **Stage 2 (builder)**: Build Next.js application
 - **Stage 3 (runner)**: Minimal production runtime
@@ -20,11 +24,13 @@ Created custom Dockerfile with multi-stage build for full control over the deplo
 - Runs as non-root user for security
 
 ### 2. `/.dockerignore` - Build optimization
+
 - Excludes development files, tests, and documentation
 - Reduces build context size
 - Speeds up Docker build process
 
 ### 3. `/railway.toml` - Railway configuration
+
 - Specifies Dockerfile builder
 - Configures health check path and timeout
 - Sets restart policy
@@ -33,7 +39,8 @@ Created custom Dockerfile with multi-stage build for full control over the deplo
 
 ### Environment Variables to Set
 
-#### Build-time (prefix with NEXT_PUBLIC_):
+#### Build-time (prefix with NEXT*PUBLIC*):
+
 ```bash
 NEXT_PUBLIC_CB_ENVIRONMENT=prod
 NEXT_PUBLIC_CODEBUFF_APP_URL=https://your-app.railway.app
@@ -46,6 +53,7 @@ NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL=<your_portal_url>
 ```
 
 #### Runtime:
+
 ```bash
 DATABASE_URL=<auto-set by Railway PostgreSQL>
 NEXTAUTH_SECRET=<generate with: openssl rand -base64 32>
@@ -63,6 +71,7 @@ PORT=<auto-set by Railway>
 ## Deployment Steps
 
 ### 1. Commit and Push
+
 ```bash
 git add Dockerfile .dockerignore railway.toml
 git commit -m "fix: add custom Dockerfile for Railway deployment"
@@ -130,12 +139,14 @@ Railway detected 12 services but only 1 is needed. Delete these from Railway das
 - @codebuff/internal
 
 **Keep only:**
+
 - @codebuff/web (the main application)
 - PostgreSQL (database)
 
 ## Technical Details
 
 ### Why Dockerfile Works
+
 1. **Full Control**: Explicit control over every build/runtime step
 2. **Multi-stage Build**: Optimized image size (only runtime dependencies)
 3. **Node.js Runtime**: Better Railway compatibility than bun in containers
@@ -144,6 +155,7 @@ Railway detected 12 services but only 1 is needed. Delete these from Railway das
 6. **Working Directory**: Correctly set to `/app/web` for Next.js
 
 ### Build Process
+
 ```
 Source Files → deps stage (install deps)
            → builder stage (build app)
@@ -152,9 +164,11 @@ Source Files → deps stage (install deps)
 ```
 
 ### Start Command
+
 ```bash
 node web/node_modules/.bin/next start
 ```
+
 - Runs from `/app` directory
 - Uses Next.js binary directly via Node.js
 - PORT environment variable auto-handled by Railway
@@ -162,17 +176,20 @@ node web/node_modules/.bin/next start
 ## Troubleshooting
 
 ### Build Fails
+
 - Check build logs in Railway dashboard
-- Verify all NEXT_PUBLIC_* vars are set (required at build time)
+- Verify all NEXT*PUBLIC*\* vars are set (required at build time)
 - Ensure package files are committed
 
 ### Container Starts but Fails Health Check
+
 - Check application logs for startup errors
 - Verify DATABASE_URL is configured
 - Ensure all runtime environment variables are set
 - Check health endpoint manually: `curl <url>/api/healthz`
 
 ### Database Errors
+
 - Verify PostgreSQL service is running
 - Check DATABASE_URL format
 - Run migrations
@@ -198,14 +215,14 @@ node web/node_modules/.bin/next start
 
 ## What Was Fixed
 
-| Issue | Status | Solution |
-|-------|--------|----------|
-| Missing build scripts | ✅ Fixed | Added to root package.json |
-| Wrong build command | ✅ Fixed | Custom Dockerfile |
-| Wrong health endpoint | ✅ Fixed | Documented /api/healthz |
-| Runtime never executes | ✅ Fixed | Dockerfile with explicit commands |
-| Missing env vars | ✅ Documented | Complete list provided |
-| 11 extra services | ⏳ To clean | Delete from dashboard |
+| Issue                  | Status        | Solution                          |
+| ---------------------- | ------------- | --------------------------------- |
+| Missing build scripts  | ✅ Fixed      | Added to root package.json        |
+| Wrong build command    | ✅ Fixed      | Custom Dockerfile                 |
+| Wrong health endpoint  | ✅ Fixed      | Documented /api/healthz           |
+| Runtime never executes | ✅ Fixed      | Dockerfile with explicit commands |
+| Missing env vars       | ✅ Documented | Complete list provided            |
+| 11 extra services      | ⏳ To clean   | Delete from dashboard             |
 
 ## Next Actions
 

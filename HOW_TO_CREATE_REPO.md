@@ -11,6 +11,7 @@ Your Codebuff setup is ready to be pushed to a new GitHub repository!
 ```
 
 This interactive script will:
+
 1. Ask for your GitHub username and repository name
 2. Create the repository (using GitHub CLI if available)
 3. Update git remotes
@@ -20,6 +21,7 @@ This interactive script will:
 ### Manual Way: Step-by-Step
 
 If you prefer to do it manually or if the script doesn't work, see:
+
 - **CREATE_REPOSITORY_GUIDE.md** - Complete manual instructions
 
 ## 📋 What You Need
@@ -37,12 +39,14 @@ Before creating the repository:
 Your new repository will contain:
 
 ### Configuration Files
+
 - ✅ `railway.json` - Railway deployment config
 - ✅ `nixpacks.toml` - Build configuration
 - ✅ `.env.railway.template` - Environment variables reference
 - ✅ `.env.local` - **Excluded by .gitignore** (safe!)
 
 ### Documentation
+
 - ✅ `RAILWAY_DEPLOYMENT_GUIDE.md` - Railway deployment instructions
 - ✅ `GITHUB_OAUTH_SETUP.md` - GitHub OAuth setup guide
 - ✅ `SETUP_COMPLETE.md` - Setup overview
@@ -50,11 +54,13 @@ Your new repository will contain:
 - ✅ `CREATE_REPOSITORY_GUIDE.md` - This guide for creating repos
 
 ### Automation Scripts
+
 - ✅ `setup-railway.sh` - Railway project setup
 - ✅ `setup-railway-env.sh` - Environment variables setup
 - ✅ `create-new-repo.sh` - Repository creation helper
 
 ### Source Code
+
 - ✅ All Codebuff source code (web, cli, sdk, agents, etc.)
 - ✅ Dependencies installed (node_modules excluded from git)
 - ✅ All original documentation and guides
@@ -71,6 +77,7 @@ Don't worry about secrets being exposed:
 ## 📝 Repository Name Suggestions
 
 Choose a descriptive name:
+
 - `codebuff-custom`
 - `codebuff-deployment`
 - `my-codebuff`
@@ -83,6 +90,7 @@ Choose a descriptive name:
    - View it at: `https://github.com/YOUR_USERNAME/YOUR_REPO`
 
 2. **Connect to Railway** (see RAILWAY_DEPLOYMENT_GUIDE.md)
+
    ```bash
    railway login
    railway init  # or link existing project
@@ -134,6 +142,7 @@ If `./create-new-repo.sh` fails, follow the manual steps in `CREATE_REPOSITORY_G
 ### Authentication Issues
 
 Try these in order:
+
 1. **GitHub CLI**: `gh auth login`
 2. **Personal Access Token**: Create at https://github.com/settings/tokens
 3. **SSH Key**: Set up at https://github.com/settings/keys
@@ -148,13 +157,13 @@ Make sure you have write access to the repository and authentication is working.
 
 ## 📚 Documentation Reference
 
-| File | Purpose |
-|------|---------|
-| **CREATE_REPOSITORY_GUIDE.md** | Manual repository creation |
-| **RAILWAY_DEPLOYMENT_GUIDE.md** | Deploy to Railway |
-| **GITHUB_OAUTH_SETUP.md** | OAuth configuration |
-| **SETUP_COMPLETE.md** | Overall setup guide |
-| **QUICK_REFERENCE.md** | Quick commands |
+| File                            | Purpose                    |
+| ------------------------------- | -------------------------- |
+| **CREATE_REPOSITORY_GUIDE.md**  | Manual repository creation |
+| **RAILWAY_DEPLOYMENT_GUIDE.md** | Deploy to Railway          |
+| **GITHUB_OAUTH_SETUP.md**       | OAuth configuration        |
+| **SETUP_COMPLETE.md**           | Overall setup guide        |
+| **QUICK_REFERENCE.md**          | Quick commands             |
 
 ## 🎬 Full Workflow Example
 

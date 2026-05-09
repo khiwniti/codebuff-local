@@ -5,23 +5,27 @@ Your Codebuff repository has been successfully configured for Railway deployment
 ## ✅ What Was Done
 
 ### 1. Repository Setup
+
 - ✅ Cloned from https://github.com/CodebuffAI/codebuff.git
 - ✅ Installed Bun v1.3.6 package manager
 - ✅ Installed all project dependencies (1755 packages)
 - ✅ Created `.env.local` for local development
 
 ### 2. Railway Configuration
+
 - ✅ Created `railway.json` - Railway deployment configuration
 - ✅ Created `nixpacks.toml` - Build environment setup
 - ✅ Created `.env.railway.template` - Environment variables reference
 
 ### 3. Documentation Created
+
 - ✅ `RAILWAY_DEPLOYMENT_GUIDE.md` - Complete Railway deployment guide (11 KB)
 - ✅ `GITHUB_OAUTH_SETUP.md` - GitHub OAuth setup instructions (8.4 KB)
 - ✅ `SETUP_COMPLETE.md` - Setup summary and next steps (6.4 KB)
 - ✅ `QUICK_REFERENCE.md` - Quick reference card (4.6 KB)
 
 ### 4. Automation Scripts
+
 - ✅ `setup-railway.sh` - Interactive Railway setup (executable)
 - ✅ `setup-railway-env.sh` - Environment variables setup (executable)
 
@@ -52,7 +56,7 @@ railway up
 
 # 2. Update .env.local with:
 #    - CODEBUFF_GITHUB_ID
-#    - CODEBUFF_GITHUB_SECRET  
+#    - CODEBUFF_GITHUB_SECRET
 #    - OPENAI_API_KEY or ANTHROPIC_API_KEY
 #    - NEXTAUTH_SECRET (generate with: openssl rand -base64 32)
 
@@ -70,20 +74,21 @@ bun run dev
 
 ## 📚 Documentation Overview
 
-| File | Description | When to Use |
-|------|-------------|-------------|
-| **SETUP_COMPLETE.md** | Overview & getting started | 👉 **Start here!** |
-| **QUICK_REFERENCE.md** | Quick commands & links | Quick lookup |
-| **RAILWAY_DEPLOYMENT_GUIDE.md** | Complete Railway guide | Deploying to production |
-| **GITHUB_OAUTH_SETUP.md** | OAuth configuration | Setting up authentication |
-| **CONTRIBUTING.md** | Development guidelines | Contributing to project |
-| **.env.railway.template** | All environment variables | Environment setup |
+| File                            | Description                | When to Use               |
+| ------------------------------- | -------------------------- | ------------------------- |
+| **SETUP_COMPLETE.md**           | Overview & getting started | 👉 **Start here!**        |
+| **QUICK_REFERENCE.md**          | Quick commands & links     | Quick lookup              |
+| **RAILWAY_DEPLOYMENT_GUIDE.md** | Complete Railway guide     | Deploying to production   |
+| **GITHUB_OAUTH_SETUP.md**       | OAuth configuration        | Setting up authentication |
+| **CONTRIBUTING.md**             | Development guidelines     | Contributing to project   |
+| **.env.railway.template**       | All environment variables  | Environment setup         |
 
 ## 🔑 Configuration Requirements
 
 Before deploying, you need to set up:
 
 ### Required:
+
 1. **GitHub OAuth App** (see `GITHUB_OAUTH_SETUP.md`)
    - `CODEBUFF_GITHUB_ID`
    - `CODEBUFF_GITHUB_SECRET`
@@ -101,6 +106,7 @@ Before deploying, you need to set up:
    - Local: Use Docker Compose or external PostgreSQL
 
 ### Optional:
+
 - Stripe (for billing)
 - External services (Linkup, Loops, PostHog)
 - Discord integration
@@ -194,13 +200,13 @@ railway up && railway run bun run db:migrate
 
 ## 🐛 Common Issues & Solutions
 
-| Problem | Solution |
-|---------|----------|
-| OAuth redirect error | Verify callback URL: `https://your-app.railway.app/api/auth/callback/github` |
-| Database connection error | Ensure PostgreSQL is added: `railway add postgres` |
-| Build fails | Check logs: `railway logs` and verify `nixpacks.toml` |
-| Missing env vars | Run: `railway variables` to list all variables |
-| App won't start | Verify all required env vars are set |
+| Problem                   | Solution                                                                     |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| OAuth redirect error      | Verify callback URL: `https://your-app.railway.app/api/auth/callback/github` |
+| Database connection error | Ensure PostgreSQL is added: `railway add postgres`                           |
+| Build fails               | Check logs: `railway logs` and verify `nixpacks.toml`                        |
+| Missing env vars          | Run: `railway variables` to list all variables                               |
+| App won't start           | Verify all required env vars are set                                         |
 
 For more troubleshooting, see `RAILWAY_DEPLOYMENT_GUIDE.md`
 
@@ -235,4 +241,4 @@ All configuration is complete. Your next step is to:
 
 ---
 
-*Generated during Codebuff Railway configuration*
+_Generated during Codebuff Railway configuration_

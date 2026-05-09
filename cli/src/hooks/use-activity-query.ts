@@ -230,7 +230,7 @@ export type UseActivityQueryResult<T> = {
 
 /**
  * Activity-aware query hook that provides caching and refetching based on user activity.
- * 
+ *
  * This hook replaces TanStack Query with terminal-specific activity awareness:
  * - Detects when user is active (typing, mouse movement, keyboard shortcuts)
  * - Can pause polling when user is idle to save resources
@@ -257,7 +257,7 @@ export function useActivityQuery<T>(
   const mountedRef = useRef(true)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const wasIdleRef = useRef(false)
-  
+
   // Store queryFn in a ref to avoid recreating doFetch when queryFn changes.
   // This is critical because inline arrow functions create new references on every render,
   // which would cause the polling interval to reset constantly.
@@ -278,7 +278,10 @@ export function useActivityQuery<T>(
   const error = cachedEntry?.error ?? null
   const dataUpdatedAt = cachedEntry?.dataUpdatedAt ?? 0
 
-  const isStale = dataUpdatedAt === 0 || staleTime === 0 || Date.now() - dataUpdatedAt > staleTime
+  const isStale =
+    dataUpdatedAt === 0 ||
+    staleTime === 0 ||
+    Date.now() - dataUpdatedAt > staleTime
 
   // Initial load = fetching with no successful data yet
   const isLoading = isFetching && (cachedEntry == null || dataUpdatedAt === 0)
@@ -328,7 +331,10 @@ export function useActivityQuery<T>(
           const t = setTimeout(() => {
             retryTimeouts.delete(serializedKey)
             // only retry if still mounted somewhere and key not deleted
-            if (getRefCount(serializedKey) > 0 && getGeneration(serializedKey) === myGen) {
+            if (
+              getRefCount(serializedKey) > 0 &&
+              getGeneration(serializedKey) === myGen
+            ) {
               void doFetch()
             }
           }, 1000 * next)
@@ -405,7 +411,7 @@ export function useActivityQuery<T>(
     const shouldFetchOnMount =
       refetchOnMount === 'always' ||
       (refetchOnMount && currentlyStale) ||
-      (!currentEntry)
+      !currentEntry
 
     if (shouldFetchOnMount) void doFetch()
 
@@ -441,7 +447,15 @@ export function useActivityQuery<T>(
         intervalRef.current = null
       }
     }
-  }, [enabled, refetchInterval, pauseWhenIdle, idleThreshold, staleTime, serializedKey, doFetch])
+  }, [
+    enabled,
+    refetchInterval,
+    pauseWhenIdle,
+    idleThreshold,
+    staleTime,
+    serializedKey,
+    doFetch,
+  ])
 
   // Refetch on activity after idle
   useEffect(() => {
@@ -466,7 +480,14 @@ export function useActivityQuery<T>(
       unsubscribe()
       clearInterval(checkIdle)
     }
-  }, [enabled, refetchOnActivity, idleThreshold, staleTime, serializedKey, doFetch])
+  }, [
+    enabled,
+    refetchOnActivity,
+    idleThreshold,
+    staleTime,
+    serializedKey,
+    doFetch,
+  ])
 
   // Garbage collection
   useEffect(() => {
@@ -486,7 +507,10 @@ export function useActivityQuery<T>(
     data,
     isLoading,
     isFetching,
-    isSuccess: cachedEntry != null && cachedEntry.error == null && cachedEntry.dataUpdatedAt !== 0,
+    isSuccess:
+      cachedEntry != null &&
+      cachedEntry.error == null &&
+      cachedEntry.dataUpdatedAt !== 0,
     error,
     refetch,
   }
@@ -520,7 +544,9 @@ export function removeActivityQuery(queryKey: readonly unknown[]): void {
 /**
  * Read cached data.
  */
-export function getActivityQueryData<T>(queryKey: readonly unknown[]): T | undefined {
+export function getActivityQueryData<T>(
+  queryKey: readonly unknown[],
+): T | undefined {
   const key = serializeQueryKey(queryKey)
   return getCacheEntry<T>(key)?.data
 }
@@ -528,7 +554,10 @@ export function getActivityQueryData<T>(queryKey: readonly unknown[]): T | undef
 /**
  * Write cached data (optimistic updates).
  */
-export function setActivityQueryData<T>(queryKey: readonly unknown[], data: T): void {
+export function setActivityQueryData<T>(
+  queryKey: readonly unknown[],
+  data: T,
+): void {
   const key = serializeQueryKey(queryKey)
   setCacheEntry(key, {
     data,

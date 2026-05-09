@@ -1,5 +1,11 @@
 import { TextAttributes } from '@opentui/core'
-import React, { memo, useCallback, useMemo, useRef, type ReactNode } from 'react'
+import React, {
+  memo,
+  useCallback,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from 'react'
 
 import { AgentBlockGrid } from './agent-block-grid'
 import { AgentBranchItem } from './agent-branch-item'
@@ -12,8 +18,14 @@ import { useTheme } from '../../hooks/use-theme'
 import { useChatStore } from '../../state/chat-store'
 import { AGENT_CONTENT_HORIZONTAL_PADDING } from '../../utils/layout-helpers'
 import { shouldRenderAsSimpleText } from '../../utils/constants'
-import { isImplementorAgent, getImplementorIndex } from '../../utils/implementor-helpers'
-import { processBlocks, type BlockProcessorHandlers } from '../../utils/block-processor'
+import {
+  isImplementorAgent,
+  getImplementorIndex,
+} from '../../utils/implementor-helpers'
+import {
+  processBlocks,
+  type BlockProcessorHandlers,
+} from '../../utils/block-processor'
 import { getAgentStatusInfo } from '../../utils/agent-helpers'
 import { extractHtmlBlockMargins } from '../../utils/block-margins'
 import { isTextBlock } from '../../types/chat'
@@ -49,7 +61,10 @@ interface AgentBodyPropsRef {
   onBuildMax: () => void
   isLastMessage?: boolean
   theme: ReturnType<typeof useTheme>
-  getAgentMarkdownOptions: (indent: number) => { codeBlockWidth: number; palette: MarkdownPalette }
+  getAgentMarkdownOptions: (indent: number) => {
+    codeBlockWidth: number
+    palette: MarkdownPalette
+  }
 }
 
 const AgentBody = memo(
@@ -73,7 +88,9 @@ const AgentBody = memo(
         return {
           codeBlockWidth: Math.max(
             10,
-            availableWidth - AGENT_CONTENT_HORIZONTAL_PADDING - indentationOffset,
+            availableWidth -
+              AGENT_CONTENT_HORIZONTAL_PADDING -
+              indentationOffset,
           ),
           palette: {
             ...markdownPalette,
@@ -107,7 +124,10 @@ const AgentBody = memo(
           const p = propsRef.current
           return (
             <ThinkingBlock
-              key={reasoningBlocks[0]?.thinkingId ?? `${p.keyPrefix}-thinking-${startIndex}`}
+              key={
+                reasoningBlocks[0]?.thinkingId ??
+                `${p.keyPrefix}-thinking-${startIndex}`
+              }
               blocks={reasoningBlocks}
               onToggleCollapsed={p.onToggleCollapsed}
               availableWidth={p.availableWidth}
@@ -175,7 +195,8 @@ const AgentBody = memo(
           if (block.type === 'text') {
             const textBlock = block as TextContentBlock
             const nestedStatus = textBlock.status
-            const isNestedStreamingText = p.parentIsStreaming || nestedStatus === 'running'
+            const isNestedStreamingText =
+              p.parentIsStreaming || nestedStatus === 'running'
             const filteredNestedContent = isNestedStreamingText
               ? trimTrailingNewlines(textBlock.content)
               : textBlock.content.trim()
@@ -207,7 +228,8 @@ const AgentBody = memo(
 
           if (block.type === 'html') {
             const htmlBlock = block as HtmlContentBlock
-            const { marginTop, marginBottom } = extractHtmlBlockMargins(htmlBlock)
+            const { marginTop, marginBottom } =
+              extractHtmlBlockMargins(htmlBlock)
 
             return (
               <box
@@ -264,7 +286,9 @@ export const AgentBranchWrapper = memo(
   }: AgentBranchWrapperProps) => {
     const theme = useTheme()
     // Derive streaming boolean for this specific agent to avoid re-renders when other agents change
-    const agentIsStreaming = useChatStore((state) => state.streamingAgents.has(agentBlock.agentId))
+    const agentIsStreaming = useChatStore((state) =>
+      state.streamingAgents.has(agentBlock.agentId),
+    )
 
     if (shouldRenderAsSimpleText(agentBlock.agentType)) {
       const isStreaming = agentBlock.status === 'running' || agentIsStreaming
@@ -358,8 +382,11 @@ export const AgentBranchWrapper = memo(
         : ''
 
     const isActive = isStreaming || agentBlock.status === 'running'
-    const { indicator: statusIndicator, label: statusLabel, color: statusColor } =
-      getAgentStatusInfo(isActive ? 'running' : agentBlock.status, theme)
+    const {
+      indicator: statusIndicator,
+      label: statusLabel,
+      color: statusColor,
+    } = getAgentStatusInfo(isActive ? 'running' : agentBlock.status, theme)
 
     const onToggle = useCallback(() => {
       onToggleCollapsed(agentBlock.agentId)

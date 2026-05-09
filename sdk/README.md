@@ -214,6 +214,7 @@ const result = await client.run({
 Returns a `Promise<LoadedAgents>` - a `Record<string, LoadedAgentDefinition>` of agent definitions keyed by their ID.
 
 Each `LoadedAgentDefinition` extends `AgentDefinition` with:
+
 - **`_sourceFilePath`** (string): The file path the agent was loaded from
 
 #### Supported File Types

@@ -12,11 +12,13 @@
 Choose one method:
 
 **Method A: Railway CLI (Recommended)**
+
 ```bash
 railway login
 ```
 
 **Method B: API Token**
+
 ```bash
 export RAILWAY_TOKEN="your-token-here"
 ```
@@ -41,13 +43,13 @@ codebuff
 
 ## Files Reference
 
-| File | Purpose |
-|------|---------|
-| `sequential-thinking.ts` | Sequential thinking agent definition |
-| `railway.ts` | Railway infrastructure agent definition |
-| `MCP_SETUP.md` | Detailed setup instructions |
-| `MCP_QUICK_REF.md` | Quick command reference |
-| `README.md` | This file |
+| File                     | Purpose                                 |
+| ------------------------ | --------------------------------------- |
+| `sequential-thinking.ts` | Sequential thinking agent definition    |
+| `railway.ts`             | Railway infrastructure agent definition |
+| `MCP_SETUP.md`           | Detailed setup instructions             |
+| `MCP_QUICK_REF.md`       | Quick command reference                 |
+| `README.md`              | This file                               |
 
 ## Configuration Format
 
@@ -70,11 +72,13 @@ The `type: 'stdio'` is now explicitly set, matching the standard MCP server conf
 ## Next Steps
 
 1. **Test Sequential Thinking Agent** (no setup required):
+
    ```bash
    @Sequential Thinking Agent how do I optimize a slow SQL query?
    ```
 
 2. **Test Railway Agent** (after authentication):
+
    ```bash
    @Railway Agent show my projects
    ```
@@ -86,11 +90,13 @@ The `type: 'stdio'` is now explicitly set, matching the standard MCP server conf
 ## Troubleshooting
 
 Run the verification script:
+
 ```bash
 bash -c 'cd /teamspace/studios/this_studio/codebuff-local && bash /tmp/verify-mcp.sh'
 ```
 
 Or check manually:
+
 - Verify files exist: `ls .agents/*.ts`
 - Check Railway auth: `railway whoami`
 - Test MCP server: `npx -y @railway/mcp-server --version`

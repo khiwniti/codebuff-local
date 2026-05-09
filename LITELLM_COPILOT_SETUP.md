@@ -82,13 +82,13 @@ model_list:
       model: github/gpt-4
       api_base: https://api.githubcopilot.com
       api_key: ${GITHUB_COPILOT_TOKEN}
-  
+
   - model_name: copilot-gpt-3.5-turbo
     litellm_params:
       model: github/gpt-3.5-turbo
       api_base: https://api.githubcopilot.com
       api_key: ${GITHUB_COPILOT_TOKEN}
-  
+
   - model_name: copilot-claude
     litellm_params:
       model: github/claude-3-5-sonnet
@@ -98,10 +98,10 @@ model_list:
 # Server settings
 litellm_settings:
   drop_params: true
-  success_callback: ["langfuse"]
-  
+  success_callback: ['langfuse']
+
 general_settings:
-  master_key: "sk-litellm-master-key-change-this"  # Change this!
+  master_key: 'sk-litellm-master-key-change-this' # Change this!
 ```
 
 ### Step 4: Start LiteLLM Proxy Server
@@ -230,13 +230,13 @@ model_list:
       model: github/gpt-4
       api_base: https://api.githubcopilot.com
       api_key: ${GITHUB_COPILOT_TOKEN}
-  
+
   # Fallback to OpenAI
   - model_name: gpt-4-fallback
     litellm_params:
       model: gpt-4
       api_key: ${OPENAI_API_KEY}
-  
+
   # Local Ollama
   - model_name: local-llama
     litellm_params:
@@ -254,13 +254,13 @@ router_settings:
 
 ```yaml
 general_settings:
-  master_key: "sk-litellm-master-key-change-this"
-  
+  master_key: 'sk-litellm-master-key-change-this'
+
 # Rate limiting per user/model
 litellm_settings:
   max_parallel_requests: 100
   global_max_parallel_requests: 1000
-  
+
 # Per-model rate limits
 model_list:
   - model_name: copilot-gpt-4
@@ -268,8 +268,8 @@ model_list:
       model: github/gpt-4
       api_base: https://api.githubcopilot.com
       api_key: ${GITHUB_COPILOT_TOKEN}
-      rpm: 60  # requests per minute
-      tpm: 100000  # tokens per minute
+      rpm: 60 # requests per minute
+      tpm: 100000 # tokens per minute
 ```
 
 ### Caching
@@ -409,11 +409,11 @@ OPENAI_API_BASE=https://your-litellm.railway.app
 
 ## 📊 Cost Comparison
 
-| Provider | Model | Cost | Notes |
-|----------|-------|------|-------|
-| **GitHub Copilot** | GPT-4 | $10-20/month | Included in Copilot subscription |
-| **OpenAI Direct** | GPT-4 | $0.03/1K tokens | Pay per use |
-| **Anthropic** | Claude 3 | $0.015/1K tokens | Pay per use |
+| Provider           | Model    | Cost             | Notes                            |
+| ------------------ | -------- | ---------------- | -------------------------------- |
+| **GitHub Copilot** | GPT-4    | $10-20/month     | Included in Copilot subscription |
+| **OpenAI Direct**  | GPT-4    | $0.03/1K tokens  | Pay per use                      |
+| **Anthropic**      | Claude 3 | $0.015/1K tokens | Pay per use                      |
 
 **With Copilot**: You're already paying $10-20/month, so using it for Codebuff is essentially **free**!
 
@@ -437,6 +437,7 @@ Using LiteLLM with GitHub Copilot gives you:
 ---
 
 **Questions?**
+
 - LiteLLM Discord: https://discord.com/invite/wuPM9dRgDw
 - Codebuff Discord: https://codebuff.com/discord
 - GitHub Issues: https://github.com/khiwniti/codebuff-local/issues

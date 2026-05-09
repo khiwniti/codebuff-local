@@ -6,7 +6,11 @@ import {
   getCancelledAdditionalMessages,
 } from '@codebuff/agent-runtime/util/messages'
 import { MAX_AGENT_STEPS_DEFAULT } from '@codebuff/common/constants/agents'
-import { getMCPClient, listMCPTools, callMCPTool } from '@codebuff/common/mcp/client'
+import {
+  getMCPClient,
+  listMCPTools,
+  callMCPTool,
+} from '@codebuff/common/mcp/client'
 import { toOptionalFile } from '@codebuff/common/constants/paths'
 import { toolNames } from '@codebuff/common/tools/constants'
 import { clientToolCallSchema } from '@codebuff/common/tools/list'
@@ -547,7 +551,12 @@ async function readFiles({
   if (override) {
     return await override({ filePaths })
   }
-  return getFiles({ filePaths, cwd: requireCwd(cwd, 'read_files'), fs, fileFilter })
+  return getFiles({
+    filePaths,
+    cwd: requireCwd(cwd, 'read_files'),
+    fs,
+    fileFilter,
+  })
 }
 
 async function handleToolCall({
